@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jared Madyera Eliud | Personal Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #2541ff;
+  --primary-dark: #141b5e;
+  --secondary: #e11d74;
+  --secondary-soft: #ffe4f1;
+  --bg: #d9dee6;
+  --surface: #eff2f7;
+  --surface-alt: #e3e8f0;
+  --text: #1c293d;
+  --muted: #5a6b82;
+  --border: #b8c2d1;
+  --danger: #b42318;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(16, 46, 80, 0.08);
+  --shadow-lg: 0 18px 45px rgba(16, 46, 80, 0.16);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(160deg, #e5e9f0 0%, #cfd6e0 55%, #dfe4ec 100%);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+/* Header */
+header {
+  background: linear-gradient(125deg, var(--primary-dark), var(--primary) 55%, var(--secondary));
+  color: #ffffff;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+header h1 {
+  font-size: 36px;
+  line-height: 1.05;
+}
+
+header p {
+  margin-top: 4px;
+  color: #d6ecff;
+  font-size: 14px;
+}
+
+.date-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  backdrop-filter: blur(8px);
+}
+
+/* Sticky Navigation */
+nav {
+  background: rgba(16, 46, 80, 0.94);
+  backdrop-filter: blur(12px);
+  padding: 10px 5%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+nav a {
+  color: #e4f0fb;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+nav a:hover {
+  background: var(--secondary);
+  color: #ffffff;
+}
+
+/* Layout */
+.container {
+  width: min(1120px, 92%);
+  margin: 28px auto 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+section {
+  background: var(--surface);
+  padding: 34px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 72px;
+}
+
+section h2 {
+  font-size: 36px;
+  color: var(--primary);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(130deg, var(--primary-dark) 0%, var(--primary) 52%, var(--secondary) 100%);
+  color: #ffffff;
+  padding: 56px 42px;
+  border: none;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.hero-copy {
+  max-width: 620px;
+}
+
+.hero-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  color: #bfe8f0;
+  margin-bottom: 12px;
+}
+
+.hero h2 {
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1.02;
+  color: #ffffff;
+  border: none;
+  padding: 0;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  color: #e4f2ff;
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hero-avatar {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(255, 255, 255, 0.35);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Buttons */
+button, .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  background: var(--secondary);
+  color: #ffffff;
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+}
+
+button:hover, .btn:hover {
+  background: var(--primary);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Profile */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.profile img {
+  width: 196px;
+  height: 196px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid var(--secondary-soft);
+  box-shadow: var(--shadow);
+  background: #e6edf5;
+}
+
+.profile-details {
+  flex: 1;
+  min-width: 240px;
+}
+
+.profile-details h3 {
+  font-size: 32px;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 24px;
+}
+
+.profile-item span {
+  display: block;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.profile-item strong {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.upload-box {
+  margin-top: 24px;
+  padding: 18px 20px;
+  background: var(--surface-alt);
+  border: 1px dashed #b9cde2;
+  border-radius: 10px;
+}
+
+.upload-box h3, .upload-box h4 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+/* Grids & Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.card h3 {
+  font-size: 26px;
+  color: var(--secondary);
+  margin-bottom: 12px;
+}
+
+.card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card ul li {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+}
+
+.card ul li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Forms */
+input, textarea, select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #c7d6e6;
+  border-radius: 8px;
+  margin: 8px 0;
+  font-family: inherit;
+  font-size: 14.5px;
+  background: #ffffff;
+  color: var(--text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(8, 126, 139, 0.14);
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* Documents List */
+.doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.doc-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 16px 18px;
+  border-radius: 10px;
+}
+
+.doc-meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.doc-badge {
+  display: inline-block;
+  background: var(--secondary-soft);
+  color: var(--secondary);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+/* Posts */
+.post {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+
+.post h3 {
+  font-size: 24px;
+  color: var(--primary);
+}
+
+.post img, .post video {
+  max-width: 100%;
+  max-height: 420px;
+  margin-top: 14px;
+  border-radius: 10px;
+  display: block;
+}
+
+/* Galleries */
+.people-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.people-photo-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(16, 46, 80, 0.06);
+}
+
+.people-photo-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.people-photo-card h4 {
+  color: var(--primary);
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.people-photo-card p {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin: 4px 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.delete-photo {
+  background: var(--danger);
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+/* Notifications & Social */
+.notification {
+  background: var(--secondary-soft);
+  padding: 14px 16px;
+  border-left: 4px solid var(--secondary);
+  margin: 10px 0;
+  border-radius: 8px;
+  font-size: 14.5px;
+}
+
+.social-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.social-links a {
+  background: var(--primary);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.social-links a:hover {
+  background: var(--secondary);
+  transform: translateY(-1px);
+}
+
+.small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Floating Quick Nav & Messages Drawer */
+.right-navigation {
+  position: fixed;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  background: rgba(16, 46, 80, 0.92);
+  backdrop-filter: blur(10px);
+  padding: 10px 6px;
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 60;
+  box-shadow: var(--shadow-lg);
+}
+
+.right-navigation a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.right-navigation a:hover {
+  background: var(--secondary);
+  transform: scale(1.08);
+}
+
+.message-button {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--secondary);
+  color: #ffffff;
+  padding: 13px 20px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-lg);
+  z-index: 70;
+  font-size: 14px;
+}
+
+.message-window {
+  display: none;
+  position: fixed;
+  bottom: 84px;
+  right: 24px;
+  width: min(360px, calc(100vw - 32px));
+  height: 460px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  z-index: 80;
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.message-window.open {
+  display: flex;
+}
+
+.message-header {
+  background: var(--primary);
+  color: #ffffff;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.message-header button {
+  background: transparent;
+  padding: 4px 8px;
+  font-size: 18px;
+}
+
+.message-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  background: linear-gradient(160deg, #e5e9f0 0%, #cfd6e0 55%, #dfe4ec 100%);
+}
+
+.message-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.my-message {
+  background: #e1f5ee;
+  border-color: #bfe7d8;
+}
+
+.message-compose {
+  padding: 12px;
+  background: #ffffff;
+  border-top: 1px solid var(--border);
+}
+
+footer {
+  background: var(--primary-dark);
+  color: #dcefff;
+  text-align: center;
+  padding: 36px 20px;
+  line-height: 1.9;
+}
+
+footer h2 {
+  font-size: 28px;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 22px;
+  }
+  .hero {
+    padding: 34px 24px;
+  }
+  .right-navigation {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h1>Jared Madyera Eliud</h1>
+    <p>My Personal Portfolio &middot; My Life, My Journey</p>
+  </div>
+  <div id="date" class="date-pill"></div>
+</header>
+
+<nav aria-label="Primary Navigation">
+  <a href="#home">Home</a>
+  <a href="#profile">Profile</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#documents">Documents</a>
+  <a href="#posts">Posts</a>
+  <a href="#friends">Friends &amp; Family</a>
+  <a href="#education">Education</a>
+  <a href="#hometown">Hometown</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main class="container">
+
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Computer Science Student &middot; MIT</p>
+        <h2>Welcome to My World</h2>
+        <p>
+          Welcome to my digital world. This is where I share my life,
+          achievements, talents, shared documents, memories, and future ambitions.
+        </p>
+        <div class="hero-actions">
+          <button onclick="document.getElementById('profile').scrollIntoView({behavior:'smooth'})">
+            Explore My Profile
+          </button>
+          <a href="#documents" class="btn btn-outline">Shared Documents</a>
+        </div>
+      </div>
+      <img
+        id="heroProfileImage"
+        class="hero-avatar"
+        src="https://placehold.co/320x320/123c69/ffffff?text=Jared+Eliud"
+        alt="Jared Madyera Eliud profile photo"
+      >
+    </div>
+  </section>
+
+  <section id="profile">
+    <h2>My Personal Profile</h2>
+    <div class="profile">
+      <img
+        id="profileImage"
+        src="https://placehold.co/320x320/123c69/ffffff?text=Jared+Eliud"
+        alt="Jared profile photo"
+      >
+      <div class="profile-details">
+        <h3>Jared Madyera Eliud</h3>
+        <div class="profile-grid">
+          <div class="profile-item"><span>Date of Birth</span><strong>13/03/2007</strong></div>
+          <div class="profile-item"><span>Occupation</span><strong>Student at the University</strong></div>
+          <div class="profile-item"><span>Career</span><strong>Computer Science</strong></div>
+          <div class="profile-item"><span>University</span><strong>Massachusetts Institute of Technology (MIT)</strong></div>
+          <div class="profile-item"><span>Hometown</span><strong>Garsen Town</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="upload-box">
+      <h3>Change My Profile Photo</h3>
+      <input type="file" id="profileUpload" accept="image/*">
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      My name is Jared. I am an ambitious individual who believes in education,
+      creativity, innovation, and personal development. I enjoy learning new things,
+      developing technological skills, and working towards my future goals.
+    </p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills, Hobbies &amp; Career Ambitions</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>My Skills</h3>
+        <ul>
+          <li>Computer programming</li>
+          <li>Website development</li>
+          <li>Working with computer applications</li>
+          <li>Graphics designing</li>
+          <li>Data analysis</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>My Hobbies</h3>
+        <ul>
+          <li>Technology and innovation</li>
+          <li>Making new friends</li>
+          <li>Music</li>
+          <li>Research</li>
+          <li>Visiting friends</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>My Career Ambitions</h3>
+        <p>
+          My dream is computer science. To me, it is the ultimate superpower&mdash;the
+          ability to take an idea out of my head and turn it into something real
+          on a screen that people can actually use.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="documents">
+    <h2>Shared Documents</h2>
+    <p class="small">Upload and share your CV, presentations, assignments, or notes for quick viewing and download.</p>
+
+    <div class="upload-box">
+      <h3>Add a Document</h3>
+      <input type="text" id="docTitle" placeholder="Document title (e.g. 2026 Resume)">
+      <select id="docCategory">
+        <option value="Resume & CV">Resume &amp; CV</option>
+        <option value="Case Studies">Case Studies</option>
+        <option value="Presentations">Presentations</option>
+        <option value="Articles & Notes">Articles &amp; Notes</option>
+        <option value="General">General</option>
+      </select>
+      <input type="file" id="docFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,image/*">
+      <button onclick="addDocument()">Share Document</button>
+    </div>
+
+    <div id="documentList" class="doc-list"></div>
+  </section>
+
+  <section id="posts">
+    <h2>My Posts &amp; Updates</h2>
+    <textarea id="postText" placeholder="What would you like to share?"></textarea>
+    <label for="postFile" class="small"><strong>Attach a photo or video:</strong></label>
+    <input type="file" id="postFile" accept="image/*,video/*">
+    <button onclick="addPost()">Publish Post</button>
+    <div id="postList"></div>
+  </section>
+
+  <section id="friends">
+    <h2>Friends, Parents &amp; Community</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>My Friends</h3>
+        <p>
+          My friends make life enjoyable through friendship, teamwork, encouragement,
+          and shared experiences.
+        </p>
+        <div class="upload-box">
+          <h4>Add Friends' Photographs</h4>
+          <input type="text" id="friendsCaption" placeholder="Friends' names or caption">
+          <input type="file" id="friendsUpload" accept="image/*" multiple>
+          <button onclick="uploadPeoplePhotos('friends')">Add Friends' Photos</button>
+        </div>
+        <div id="friendsGallery" class="people-gallery"></div>
+      </div>
+
+      <div class="card">
+        <h3>Parents &amp; Family</h3>
+        <p>
+          My parents and family are the foundation of my life, providing guidance,
+          wisdom, love, and support throughout my journey.
+        </p>
+        <div class="upload-box">
+          <h4>Add Family Photographs</h4>
+          <input type="text" id="parentsCaption" placeholder="Names or caption">
+          <input type="file" id="parentsUpload" accept="image/*" multiple>
+          <button onclick="uploadPeoplePhotos('parents')">Add Family Photos</button>
+        </div>
+        <div id="parentsGallery" class="people-gallery"></div>
+      </div>
+
+      <div class="card">
+        <h3>My Community</h3>
+        <p>
+          My community shapes my identity through unity, cooperation, respect,
+          culture, and opportunities to make a positive difference.
+        </p>
+        <div class="upload-box">
+          <h4>Add Community Photographs</h4>
+          <input type="text" id="communityCaption" placeholder="Event name or caption">
+          <input type="file" id="communityUpload" accept="image/*" multiple>
+          <button onclick="uploadPeoplePhotos('community')">Add Community Photos</button>
+        </div>
+        <div id="communityGallery" class="people-gallery"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notifications">
+    <h2>Notifications</h2>
+    <div id="notificationList">
+      <div class="notification">Welcome to Jared's enhanced personal website!</div>
+      <div class="notification">Your profile and documents area are ready.</div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education &amp; University</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Primary School</h3>
+        <p><strong>Hosanna Gardens Academy</strong></p>
+        <p class="small" style="margin-top:8px;">
+          Participated in Science and Engineering Fairs, learning to ask questions,
+          design simple experiments, and explain how things work.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Secondary School</h3>
+        <p><strong>St Thomas Senior School Kavingoni</strong></p>
+        <p class="small" style="margin-top:8px;">
+          Applied scientific principles and technology in Science and Engineering Fairs,
+          sharpening public speaking, critical thinking, and teamwork.
+        </p>
+      </div>
+      <div class="card">
+        <h3>University</h3>
+        <p><strong>Massachusetts Institute of Technology</strong></p>
+        <p class="small" style="margin-top:8px;">Course: BSc in Computer Science &middot; Career Goal: Computer Science</p>
+      </div>
+    </div>
+
+    <div class="upload-box">
+      <h3>University Photograph</h3>
+      <input type="file" id="universityUpload" accept="image/*">
+      <div id="universityGallery" class="gallery"></div>
+    </div>
+  </section>
+
+  <section id="hometown">
+    <h2>My Hometown</h2>
+    <p>
+      My hometown is <strong>Garsen Town</strong>&mdash;a place that forms part of my
+      background, memories, and personal journey.
+    </p>
+    <div class="upload-box">
+      <h3>Hometown Photographs</h3>
+      <input type="file" id="townUpload" accept="image/*" multiple>
+      <div id="townGallery" class="grid gallery"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Connect &amp; Contact Me</h2>
+    <div class="profile-grid" style="margin-bottom:22px;">
+      <div class="profile-item"><span>Email</span><strong>jaredeliud128@gmail.com</strong></div>
+      <div class="profile-item"><span>Phone</span><strong>0758392366</strong></div>
+      <div class="profile-item"><span>Location</span><strong>Garsen Town</strong></div>
+    </div>
+
+    <div class="social-links">
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.whatsapp.com/" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:jaredeliud128@gmail.com">Gmail</a>
+    </div>
+  </section>
+
+</main>
+
+<div class="right-navigation" aria-label="Quick section jump">
+  <a href="#home" title="Home">&#8962;</a>
+  <a href="#profile" title="Profile">&#9786;</a>
+  <a href="#skills" title="Skills">&#9733;</a>
+  <a href="#documents" title="Documents">&#9993;</a>
+  <a href="#education" title="Education">&#9672;</a>
+  <a href="#contact" title="Contact">&#9990;</a>
+</div>
+
+<button class="message-button" onclick="toggleMessages()">Messages</button>
+
+<div class="message-window" id="messageWindow">
+  <div class="message-header">
+    <strong>My Messages</strong>
+    <button onclick="toggleMessages()" aria-label="Close messages">&times;</button>
+  </div>
+  <div class="message-content" id="messageContent">
+    <div class="message-item">
+      <strong>System</strong>
+      <p>Welcome to your messaging centre!</p>
+    </div>
+  </div>
+  <div class="message-compose">
+    <input type="text" id="recipient" placeholder="Recipient's name">
+    <input type="text" id="messageInput" placeholder="Write your message...">
+    <button onclick="sendMessage()" style="width:100%;">Send Message</button>
+  </div>
+</div>
+
+<footer>
+  <h2>Jared Madyera Eliud</h2>
+  <p>My Life. My Dreams. My Future.</p>
+  <p>&copy; <span id="year"></span> Jared Madyera Eliud. All Rights Reserved.</p>
+</footer>
+
+<script>
+document.getElementById("date").textContent = new Date().toLocaleDateString(undefined, {
+  weekday: "short", year: "numeric", month: "short", day: "numeric"
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function addNotification(message) {
+  const item = document.createElement("div");
+  item.className = "notification";
+  item.textContent = message;
+  document.getElementById("notificationList").prepend(item);
+}
+
+// Profile Photo Upload (updates both Hero and Profile sections)
+document.getElementById("profileUpload").addEventListener("change", function () {
+  const file = this.files[0];
+  if (file && file.type.startsWith("image/")) {
+    const url = URL.createObjectURL(file);
+    document.getElementById("profileImage").src = url;
+    document.getElementById("heroProfileImage").src = url;
+    addNotification("Profile photo updated.");
+  }
+});
+
+// Shared Documents
+function addDocument() {
+  const titleInput = document.getElementById("docTitle");
+  const category = document.getElementById("docCategory").value;
+  const fileInput = document.getElementById("docFile");
+  const file = fileInput.files[0];
+
+  if (!file) {
+    alert("Please choose a document file to share.");
+    return;
+  }
+
+  const title = titleInput.value.trim() || file.name;
+  const url = URL.createObjectURL(file);
+  const item = document.createElement("div");
+  item.className = "doc-item";
+
+  const info = document.createElement("div");
+  const heading = document.createElement("strong");
+  heading.textContent = title;
+  const meta = document.createElement("p");
+  meta.className = "doc-meta";
+  meta.innerHTML = '<span class="doc-badge"></span>' + file.name + ' &middot; ' + (file.size / 1024).toFixed(1) + ' KB';
+  meta.querySelector(".doc-badge").textContent = category;
+  info.append(heading, meta);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = file.name;
+  link.className = "btn";
+  link.textContent = "Download";
+
+  item.append(info, link);
+  document.getElementById("documentList").prepend(item);
+
+  titleInput.value = "";
+  fileInput.value = "";
+  addNotification("Shared new document: " + title);
+}
+
+// Posts
+function addPost() {
+  const text = document.getElementById("postText").value.trim();
+  const file = document.getElementById("postFile").files[0];
+  if (!text && !file) {
+    alert("Please write something or select a photo/video.");
+    return;
+  }
+  const post = document.createElement("div");
+  post.className = "post";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Jared's Update";
+  const date = document.createElement("p");
+  date.className = "small";
+  date.textContent = new Date().toLocaleString();
+  post.append(heading, date);
+
+  if (text) {
+    const p = document.createElement("p");
+    p.style.marginTop = "8px";
+    p.textContent = text;
+    post.appendChild(p);
+  }
+  if (file) {
+    const url = URL.createObjectURL(file);
+    if (file.type.startsWith("image/")) {
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = "Uploaded post photo";
+      post.appendChild(img);
+    } else if (file.type.startsWith("video/")) {
+      const video = document.createElement("video");
+      video.src = url;
+      video.controls = true;
+      post.appendChild(video);
+    }
+  }
+  document.getElementById("postList").prepend(post);
+  document.getElementById("postText").value = "";
+  document.getElementById("postFile").value = "";
+  addNotification("Published a new post.");
+}
+
+// Friends, Parents & Community Photo Galleries
+function uploadPeoplePhotos(category) {
+  const input = document.getElementById(category + "Upload");
+  const captionInput = document.getElementById(category + "Caption");
+  const gallery = document.getElementById(category + "Gallery");
+  const files = Array.from(input.files);
+
+  if (files.length === 0) {
+    alert("Please select at least one photograph.");
+    return;
+  }
+
+  let added = 0;
+  files.forEach(file => {
+    if (!file.type.startsWith("image/")) return;
+    const card = document.createElement("div");
+    card.className = "people-photo-card";
+
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    img.alt = captionInput.value.trim() || file.name;
+
+    const h4 = document.createElement("h4");
+    h4.textContent = captionInput.value.trim() || "My " + category;
+
+    const p = document.createElement("p");
+    p.textContent = file.name;
+
+    const del = document.createElement("button");
+    del.className = "delete-photo";
+    del.textContent = "Remove";
+    del.onclick = () => {
+      URL.revokeObjectURL(img.src);
+      card.remove();
+    };
+
+    card.append(img, h4, p, del);
+    gallery.appendChild(card);
+    added++;
+  });
+
+  input.value = "";
+  captionInput.value = "";
+  if (added > 0) addNotification("Added photos to " + category + " gallery.");
+}
+
+// University & Hometown Photos
+document.getElementById("universityUpload").addEventListener("change", function () {
+  const file = this.files[0];
+  if (file && file.type.startsWith("image/")) {
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    img.alt = "University photograph";
+    document.getElementById("universityGallery").replaceChildren(img);
+  }
+});
+
+document.getElementById("townUpload").addEventListener("change", function () {
+  const gallery = document.getElementById("townGallery");
+  Array.from(this.files).forEach(file => {
+    if (file.type.startsWith("image/")) {
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(file);
+      img.alt = "Hometown photograph";
+      gallery.appendChild(img);
+    }
+  });
+});
+
+// Messages Drawer
+function toggleMessages() {
+  document.getElementById("messageWindow").classList.toggle("open");
+}
+
+function sendMessage() {
+  const recipientInput = document.getElementById("recipient");
+  const messageInput = document.getElementById("messageInput");
+  const recipient = recipientInput.value.trim();
+  const message = messageInput.value.trim();
+
+  if (!recipient || !message) {
+    alert("Please enter the recipient's name and your message.");
+    return;
+  }
+
+  const item = document.createElement("div");
+  item.className = "message-item my-message";
+  const heading = document.createElement("strong");
+  heading.textContent = "To: " + recipient;
+  const p = document.createElement("p");
+  p.textContent = message;
+  const ts = document.createElement("p");
+  ts.className = "small";
+  ts.textContent = new Date().toLocaleString();
+  item.append(heading, p, ts);
+
+  const content = document.getElementById("messageContent");
+  content.appendChild(item);
+  content.scrollTop = content.scrollHeight;
+  recipientInput.value = "";
+  messageInput.value = "";
+  addNotification("Added a message to your message panel.");
+}
+</script>
+</body>
+</html>
