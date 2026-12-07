@@ -1,0 +1,97 @@
+name: Publish or manage a website post
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Choose what to do"
+        required: true
+        type: choice
+        options:
+          - publish
+          - edit
+          - delete
+      post_id:
+        description: "Post ID (required for edit/delete)"
+        required: false
+        type: string
+      title:
+        description: "Post title"
+        required: false
+        type: string
+      body:
+        description: "Post text"
+        required: false
+        type: string
+      image:
+        description: "Optional public image URL"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update-posts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get website files
+        uses: actions/checkout@v4
+
+      - name: Publish, edit or delete post
+        env:
+          POST_ACTION: ${{ inputs.action }}
+          POST_ID: ${{ inputs.post_id }}
+          POST_TITLE: ${{ inputs.title }}
+          POST_BODY: ${{ inputs.body }}
+          POST_IMAGE: ${{ inputs.image }}
+        run: |
+          node <<'NODE'
+          const fs = require("fs");
+          const file = "posts.json";
+          let posts = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : [];
+          const action = process.env.POST_ACTION;
+          const id = (process.env.POST_ID || "").trim();
+
+          if (action === "publish") {
+            const title = (process.env.POST_TITLE || "").trim();
+            const body = (process.env.POST_BODY || "").trim();
+            if (!title || !body) throw new Error("A title and post text are required.");
+            posts.unshift({
+              id: String(Date.now()),
+              title,
+              body,
+              image: (process.env.POST_IMAGE || "").trim()
+            });
+          } else {
+            if (!id) throw new Error("Enter the Post ID for editing or deleting.");
+            const index = posts.findIndex(post => String(post.id) === id);
+            if (index === -1) throw new Error("Post ID not found in posts.json.");
+
+            if (action === "delete") {
+              posts.splice(index, 1);
+            } else if (action === "edit") {
+              const title = (process.env.POST_TITLE || "").trim();
+              const body = (process.env.POST_BODY || "").trim();
+              if (!title || !body) throw new Error("A title and post text are required.");
+              posts[index] = {
+                ...posts[index],
+                title,
+                body,
+                image: (process.env.POST_IMAGE || "").trim()
+              };
+            } else {
+              throw new Error("Unknown action.");
+            }
+          }
+
+          fs.writeFileSync(file, JSON.stringify(posts, null, 2) + "\n");
+          NODE
+
+      - name: Save changes to the website
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posts.json
+          git commit -m "Update website posts" || echo "No changes to commit"
+          git push
