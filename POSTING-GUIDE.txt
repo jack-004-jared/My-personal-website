@@ -1,0 +1,51 @@
+JARED MADYERA ELIUD — WEBSITE UPDATE GUIDE
+
+FILES
+- Each section has its own page: index.html, profile.html, about.html, skills.html,
+  documents.html, posts.html, friends.html, education.html, hometown.html, contact.html.
+- style.css controls the design.
+- posts.json stores your public posts.
+- posts.js displays posts on posts.html.
+
+HOW TO ADD A POST (EASY METHOD)
+1. Open your GitHub repository in your browser.
+2. Open the file named posts.json.
+3. Click the pencil (Edit this file).
+4. Keep the square brackets [ ] around the list.
+5. Add a comma after the previous post's closing } and add a new post like this:
+
+  {
+    "title": "My new update",
+    "date": "9 December 2026",
+    "text": "Write your post here. You can use more than one sentence."
+  }
+
+6. Click Commit changes.
+7. Wait a minute, then refresh your website's Posts page.
+
+IMPORTANT JSON RULES
+- Put a comma between posts, but do not put a comma after the final post.
+- Keep quotation marks around the title, date and text.
+- If your post text needs quotation marks, use a backslash before them, or avoid quotation marks.
+- To add an image, upload it into the images folder and add:
+  "image": "images/my-photo.jpg"
+  before the closing } of that post. Put a comma after the text line first.
+
+HOW VISITORS SEND YOU A MESSAGE
+- Open Contact on the website and fill in the form.
+- Press Prepare Email. The visitor's email app opens with a message addressed to
+  jaredeliud128@gmail.com.
+- The visitor must press Send in their email app. This simple method does not store
+  messages on the website and depends on the visitor having an email app configured.
+- If the visitor has no email app configured, they can send an email directly to
+  jaredeliud128@gmail.com.
+
+GITHUB PAGES UPDATE
+Upload the extracted files and folders into the ROOT of your existing repository.
+If GitHub asks whether to replace existing files, choose the option that updates them.
+Do NOT upload the ZIP file itself. Upload the files inside it.
+Commit the changes and allow GitHub Pages a short time to update.
+
+PRIVACY
+Only publish information and photos you are comfortable making public. Visitors can
+view the site but cannot edit your website through the public pages.

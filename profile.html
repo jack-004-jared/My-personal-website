@@ -1,46 +1,24 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10152f">
-<title>Personal Profile | Jared Madyera Eliud</title>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111936">
+<title>Profile | Jared Madyera Eliud</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-</head>
-<body data-page="profile">
-<div class="topbar"><strong>JARED MADYERA ELIUD</strong><span>Personal Website · My Life, My Journey</span></div>
-<header class="page-header"><div class="header-inner"><div><div class="brand-kicker">Jared Madyera Eliud · Personal Website</div><h1>Personal Profile</h1><p>Explore this part of my personal journey.</p><div class="header-actions"><a class="btn btn-light" href="index.html">Back to Home</a></div></div></div></header>
-<nav aria-label="Main navigation">
-<a href="index.html">Home</a>
-<a href="profile.html" class="active">Profile</a>
-<a href="about.html">About</a>
-<a href="skills.html">Skills</a>
-<a href="documents.html">Documents</a>
-<a href="posts.html">Posts</a>
-<a href="friends.html">Friends & Family</a>
-<a href="education.html">Education</a>
-<a href="hometown.html">Hometown</a>
-<a href="contact.html">Contact</a>
-</nav>
-<div class="page-wrap"><section id="profile">
- <div class="section-heading"><div class="section-icon">♙</div><div><h2>Personal Profile</h2><p class="section-subtitle">A snapshot of who I am</p></div></div>
- <div class="profile-layout">
-  <img class="profile-photo" id="profilePhoto" src="https://placehold.co/400x400/243d91/ffffff?text=Jared+Eliud" alt="Jared's profile photo">
-  <div class="info-grid">
-   <div class="info"><small>Full name</small><strong>Jared Madyera Eliud</strong></div>
-   <div class="info"><small>Date of birth</small><strong>13 March 2007</strong></div>
-   <div class="info"><small>Occupation</small><strong>Student</strong></div>
-   <div class="info"><small>Career interest</small><strong>Computer Science</strong></div>
-   <div class="info"><small>University goal</small><strong>Massachusetts Institute of Technology (MIT)</strong></div>
-   <div class="info"><small>Hometown</small><strong>Garsen Town</strong></div>
-  </div>
- </div>
-</section></div>
-<footer><h2>Jared Madyera Eliud</h2><p>My Life. My Dreams. My Future.</p><p>© <span id="year"></span> Jared Madyera Eliud. All rights reserved.</p></footer>
-<a class="back-top" href="#" aria-label="Back to top">↑</a>
-<script src="site.js"></script>
-</body>
-</html>
+</head><body>
+<div class="topbar"><strong>JARED MADYERA ELIUD</strong><span>My Life · My Journey</span></div>
+<header class="site-header"><a class="brand" href="index.html">JME<span>.</span></a><nav><a href="index.html">Home</a><a href="profile.html" aria-current="page">Profile</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="documents.html">Documents</a><a href="posts.html">Posts</a><a href="friends.html">Friends & Family</a><a href="education.html">Education</a><a href="hometown.html">Hometown</a><a href="contact.html">Contact</a></nav></header>
+<main>
+<section class="page-hero"><img class="portrait" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=85" alt="Profile placeholder"><div><p class="eyebrow">A SNAPSHOT OF WHO I AM</p><h1>My Personal Profile</h1><p>Get to know a little about me and my interests.</p></div></section>
+<section class="panel"><div class="facts">
+<div><small>Full name</small><strong>Jared Madyera Eliud</strong></div>
+<div><small>Occupation</small><strong>Student</strong></div>
+<div><small>Career interest</small><strong>Computer Science</strong></div>
+<div><small>University goal</small><strong>Massachusetts Institute of Technology (MIT)</strong></div>
+<div><small>Hometown</small><strong>Garsen Town</strong></div>
+</div></section>
+</main>
+<footer><h2>Jared Madyera Eliud</h2><p>My Life. My Dreams. My Future.</p><small>© <span id="year"></span> Jared Madyera Eliud</small></footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body></html>

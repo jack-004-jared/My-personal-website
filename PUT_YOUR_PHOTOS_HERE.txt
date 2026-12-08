@@ -1,0 +1,1 @@
+Put your own approved photos in this folder. For a post image, use a path such as images/my-photo.jpg in posts.json.
