@@ -3,38 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10152f">
 <title>Contact | Jared Madyera Eliud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header><h1>JARED MADYERA ELIUD</h1><p>Welcome to my personal website</p></header>
-<nav><a href="index.html" class="">Home</a>
-<a href="profile.html" class="">Profile</a>
-<a href="about.html" class="">About</a>
-<a href="skills.html" class="">Skills</a>
-<a href="documents.html" class="">Documents</a>
-<a href="posts.html" class="">Posts</a>
-<a href="friends.html" class="">Friends & Family</a>
-<a href="education.html" class="">Education</a>
-<a href="hometown.html" class="">Hometown</a>
-<a href="contact.html" class="active">Contact</a></nav>
-<main><section class="panel"><h2>Contact Me</h2><p>Use the details below to get in touch.</p>
-<div class="card"><p><b>Email:</b> Replace this with your email address</p><p><b>Location:</b> Kenya</p></div>
-<form id="contactForm"><label>Your Name</label><input id="visitorName" required placeholder="Enter your name">
-<label>Your Email</label><input id="visitorEmail" type="email" required placeholder="Enter your email">
-<label>Your Message</label><textarea id="visitorMessage" rows="5" required placeholder="Write your message"></textarea>
-<button class="button" type="submit">Send Message</button></form>
-<script>
-document.getElementById("contactForm").addEventListener("submit",function(e){
-e.preventDefault();
-const name=document.getElementById("visitorName").value;
-const email=document.getElementById("visitorEmail").value;
-const message=document.getElementById("visitorMessage").value;
-const subject=encodeURIComponent("Website message from "+name);
-const body=encodeURIComponent("Name: "+name+"\\nEmail: "+email+"\\n\\nMessage:\\n"+message);
-window.location.href="mailto:YOUR-EMAIL@example.com?subject="+subject+"&body="+body;
-});
-</script></section></main>
-<footer><p>© 2026 Jared Madyera Eliud. All Rights Reserved.</p></footer>
+<body data-page="contact">
+<div class="topbar"><strong>JARED MADYERA ELIUD</strong><span>Personal Website · My Life, My Journey</span></div>
+<header class="page-header"><div class="header-inner"><div><div class="brand-kicker">Jared Madyera Eliud · Personal Website</div><h1>Contact</h1><p>Explore this part of my personal journey.</p><div class="header-actions"><a class="btn btn-light" href="index.html">Back to Home</a></div></div></div></header>
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a href="profile.html">Profile</a>
+<a href="about.html">About</a>
+<a href="skills.html">Skills</a>
+<a href="documents.html">Documents</a>
+<a href="posts.html">Posts</a>
+<a href="friends.html">Friends & Family</a>
+<a href="education.html">Education</a>
+<a href="hometown.html">Hometown</a>
+<a href="contact.html" class="active">Contact</a>
+</nav>
+<div class="page-wrap"><section id="contact">
+ <div class="section-heading"><div class="section-icon">✉</div><div><h2>Connect & Contact</h2><p class="section-subtitle">Find me through the contact details below</p></div></div>
+ <div class="info-grid">
+  <div class="info"><small>Email</small><strong>jaredeliud128@gmail.com</strong></div>
+  <div class="info"><small>Phone</small><strong>0758392366</strong></div>
+  <div class="info"><small>Location</small><strong>Garsen Town</strong></div>
+ </div>
+ <div class="socials">
+  <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+  <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+  <a href="https://www.whatsapp.com/" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="mailto:jaredeliud128@gmail.com">Email Me</a>
+ </div>
+</section></div>
+<footer><h2>Jared Madyera Eliud</h2><p>My Life. My Dreams. My Future.</p><p>© <span id="year"></span> Jared Madyera Eliud. All rights reserved.</p></footer>
+<a class="back-top" href="#" aria-label="Back to top">↑</a>
+<script src="site.js"></script>
 </body>
 </html>

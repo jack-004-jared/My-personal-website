@@ -3,27 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Profile | Jared Madyera Eliud</title>
+<meta name="theme-color" content="#10152f">
+<title>Personal Profile | Jared Madyera Eliud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header><h1>JARED MADYERA ELIUD</h1><p>Welcome to my personal website</p></header>
-<nav><a href="index.html" class="">Home</a>
+<body data-page="profile">
+<div class="topbar"><strong>JARED MADYERA ELIUD</strong><span>Personal Website · My Life, My Journey</span></div>
+<header class="page-header"><div class="header-inner"><div><div class="brand-kicker">Jared Madyera Eliud · Personal Website</div><h1>Personal Profile</h1><p>Explore this part of my personal journey.</p><div class="header-actions"><a class="btn btn-light" href="index.html">Back to Home</a></div></div></div></header>
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a>
 <a href="profile.html" class="active">Profile</a>
-<a href="about.html" class="">About</a>
-<a href="skills.html" class="">Skills</a>
-<a href="documents.html" class="">Documents</a>
-<a href="posts.html" class="">Posts</a>
-<a href="friends.html" class="">Friends & Family</a>
-<a href="education.html" class="">Education</a>
-<a href="hometown.html" class="">Hometown</a>
-<a href="contact.html" class="">Contact</a></nav>
-<main><section class="panel"><h2>My Profile</h2><div class="profile">
-<img src="images/profile.jpg" alt="Profile photo">
-<h3>Jared Madyera Eliud</h3><p>Student | Technology Enthusiast | Learner</p></div>
-<div class="card"><h3>Personal Information</h3>
-<p><b>Name:</b> Jared Madyera Eliud</p><p><b>Occupation:</b> Student</p>
-<p><b>Interests:</b> Technology, learning and creativity</p></div></section></main>
-<footer><p>© 2026 Jared Madyera Eliud. All Rights Reserved.</p></footer>
+<a href="about.html">About</a>
+<a href="skills.html">Skills</a>
+<a href="documents.html">Documents</a>
+<a href="posts.html">Posts</a>
+<a href="friends.html">Friends & Family</a>
+<a href="education.html">Education</a>
+<a href="hometown.html">Hometown</a>
+<a href="contact.html">Contact</a>
+</nav>
+<div class="page-wrap"><section id="profile">
+ <div class="section-heading"><div class="section-icon">♙</div><div><h2>Personal Profile</h2><p class="section-subtitle">A snapshot of who I am</p></div></div>
+ <div class="profile-layout">
+  <img class="profile-photo" id="profilePhoto" src="https://placehold.co/400x400/243d91/ffffff?text=Jared+Eliud" alt="Jared's profile photo">
+  <div class="info-grid">
+   <div class="info"><small>Full name</small><strong>Jared Madyera Eliud</strong></div>
+   <div class="info"><small>Date of birth</small><strong>13 March 2007</strong></div>
+   <div class="info"><small>Occupation</small><strong>Student</strong></div>
+   <div class="info"><small>Career interest</small><strong>Computer Science</strong></div>
+   <div class="info"><small>University goal</small><strong>Massachusetts Institute of Technology (MIT)</strong></div>
+   <div class="info"><small>Hometown</small><strong>Garsen Town</strong></div>
+  </div>
+ </div>
+</section></div>
+<footer><h2>Jared Madyera Eliud</h2><p>My Life. My Dreams. My Future.</p><p>© <span id="year"></span> Jared Madyera Eliud. All rights reserved.</p></footer>
+<a class="back-top" href="#" aria-label="Back to top">↑</a>
+<script src="site.js"></script>
 </body>
 </html>

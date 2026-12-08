@@ -1,11 +1,41 @@
-MULTI-PAGE PERSONAL WEBSITE
+JARED MADYERA ELIUD — MULTI-PAGE PERSONAL WEBSITE
 
-1. Upload all files and folders in this project to the root of your GitHub repository.
-2. Keep the .github folder from your existing repository if it contains your posting workflow.
-3. Keep posts.json in the repository root. Your existing workflow may update this file.
-4. Put your profile picture at images/profile.jpg.
-5. In contact.html, replace YOUR-EMAIL@example.com with your email address.
-6. Edit the text in the HTML files to personalize the website.
-7. Enable GitHub Pages from repository Settings > Pages if it is not already enabled.
+FILES
+- index.html       Home page
+- profile.html     Personal profile
+- about.html       About me
+- skills.html      Skills, hobbies and ambitions
+- documents.html   Shared documents
+- posts.html       Posts and updates
+- friends.html     Friends, family and community
+- education.html   Education
+- hometown.html    Hometown
+- contact.html     Contact details
+- style.css        Shared design and responsive styles
+- site.js          Shared website behaviour and public content lists
 
-Each section is a separate HTML page with its own URL.
+HOW TO PUBLISH ON GITHUB PAGES
+1. Extract this ZIP file.
+2. Open your GitHub repository.
+3. Upload ALL the files above into the repository root (not inside another nested folder).
+4. If GitHub asks, replace the old index.html and style.css.
+5. Commit the changes.
+6. Open your GitHub Pages link. Use the navigation menu to move between pages.
+
+HOW TO ADD POSTS
+Open site.js and find PUBLIC_POSTS. Add an item like:
+{ title: "My first update", date: "8 December 2026", text: "Welcome to my website!", image: "images/post1.jpg" }
+
+HOW TO ADD DOCUMENTS
+Add a document to your repository (for example documents/my-cv.pdf), then add to PUBLIC_DOCUMENTS:
+{ title: "My CV", category: "Resume", url: "documents/my-cv.pdf" }
+
+HOW TO ADD GALLERY PHOTOS
+Upload images into an images folder, then add entries to FRIENDS_PHOTOS, FAMILY_PHOTOS,
+COMMUNITY_PHOTOS or HOMETOWN_PHOTOS in site.js, for example:
+{ src: "images/friends1.jpg", caption: "Good memories with friends" }
+
+IMPORTANT
+This is a static multi-page website. Visitors can browse pages but cannot edit the website.
+Posts, documents and gallery entries become public when you add them to site.js and upload
+the updated files to GitHub. Do not publish private contact details or photos without permission.

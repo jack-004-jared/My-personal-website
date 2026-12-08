@@ -3,24 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Posts | Jared Madyera Eliud</title>
+<meta name="theme-color" content="#10152f">
+<title>Posts & Updates | Jared Madyera Eliud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header><h1>JARED MADYERA ELIUD</h1><p>Welcome to my personal website</p></header>
-<nav><a href="index.html" class="">Home</a>
-<a href="profile.html" class="">Profile</a>
-<a href="about.html" class="">About</a>
-<a href="skills.html" class="">Skills</a>
-<a href="documents.html" class="">Documents</a>
+<body data-page="posts">
+<div class="topbar"><strong>JARED MADYERA ELIUD</strong><span>Personal Website · My Life, My Journey</span></div>
+<header class="page-header"><div class="header-inner"><div><div class="brand-kicker">Jared Madyera Eliud · Personal Website</div><h1>Posts & Updates</h1><p>Explore this part of my personal journey.</p><div class="header-actions"><a class="btn btn-light" href="index.html">Back to Home</a></div></div></div></header>
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a href="profile.html">Profile</a>
+<a href="about.html">About</a>
+<a href="skills.html">Skills</a>
+<a href="documents.html">Documents</a>
 <a href="posts.html" class="active">Posts</a>
-<a href="friends.html" class="">Friends & Family</a>
-<a href="education.html" class="">Education</a>
-<a href="hometown.html" class="">Hometown</a>
-<a href="contact.html" class="">Contact</a></nav>
-<main><section class="panel"><h2>My Posts</h2><p>Visitors can read posts published on this website.</p>
-<div id="postsContainer"><p>Loading posts...</p></div>
-<script src="posts.js"></script></section></main>
-<footer><p>© 2026 Jared Madyera Eliud. All Rights Reserved.</p></footer>
+<a href="friends.html">Friends & Family</a>
+<a href="education.html">Education</a>
+<a href="hometown.html">Hometown</a>
+<a href="contact.html">Contact</a>
+</nav>
+<div class="page-wrap"><section id="posts">
+ <div class="section-heading"><div class="section-icon">✎</div><div><h2>My Posts & Updates</h2><p class="section-subtitle">Thoughts, news and moments I choose to share</p></div></div>
+ <div id="postList" class="post-list"><div class="empty">Welcome! New posts will appear here when they are added to the <code>PUBLIC_POSTS</code> list in the website code.</div></div>
+ <p class="note">This public version is read-only for visitors. To publish a post for everyone, update the PUBLIC_POSTS list and upload the revised file to GitHub.</p>
+</section></div>
+<footer><h2>Jared Madyera Eliud</h2><p>My Life. My Dreams. My Future.</p><p>© <span id="year"></span> Jared Madyera Eliud. All rights reserved.</p></footer>
+<a class="back-top" href="#" aria-label="Back to top">↑</a>
+<script src="site.js"></script>
 </body>
 </html>

@@ -3,24 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Friends & Family | Jared Madyera Eliud</title>
+<meta name="theme-color" content="#10152f">
+<title>Friends, Family & Community | Jared Madyera Eliud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header><h1>JARED MADYERA ELIUD</h1><p>Welcome to my personal website</p></header>
-<nav><a href="index.html" class="">Home</a>
-<a href="profile.html" class="">Profile</a>
-<a href="about.html" class="">About</a>
-<a href="skills.html" class="">Skills</a>
-<a href="documents.html" class="">Documents</a>
-<a href="posts.html" class="">Posts</a>
+<body data-page="friends">
+<div class="topbar"><strong>JARED MADYERA ELIUD</strong><span>Personal Website · My Life, My Journey</span></div>
+<header class="page-header"><div class="header-inner"><div><div class="brand-kicker">Jared Madyera Eliud · Personal Website</div><h1>Friends, Family & Community</h1><p>Explore this part of my personal journey.</p><div class="header-actions"><a class="btn btn-light" href="index.html">Back to Home</a></div></div></div></header>
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a href="profile.html">Profile</a>
+<a href="about.html">About</a>
+<a href="skills.html">Skills</a>
+<a href="documents.html">Documents</a>
+<a href="posts.html">Posts</a>
 <a href="friends.html" class="active">Friends & Family</a>
-<a href="education.html" class="">Education</a>
-<a href="hometown.html" class="">Hometown</a>
-<a href="contact.html" class="">Contact</a></nav>
-<main><section class="panel"><h2>Friends &amp; Family</h2><p>This section is dedicated to the important people in my life.</p>
-<div class="card"><h3>My Family</h3><p>Family information and photos can be added here.</p></div>
-<div class="card"><h3>My Friends</h3><p>Friends' photos and information can be added here.</p></div></section></main>
-<footer><p>© 2026 Jared Madyera Eliud. All Rights Reserved.</p></footer>
+<a href="education.html">Education</a>
+<a href="hometown.html">Hometown</a>
+<a href="contact.html">Contact</a>
+</nav>
+<div class="page-wrap"><section id="friends">
+ <div class="section-heading"><div class="section-icon">♡</div><div><h2>Friends, Family & Community</h2><p class="section-subtitle">People and places that make a difference</p></div></div>
+ <div class="cards">
+  <article class="card"><h3>My Friends</h3><p>My friends make life enjoyable through friendship, teamwork, encouragement and shared experiences.</p><div class="gallery" id="friendsGallery"></div></article>
+  <article class="card"><h3>Parents & Family</h3><p>My family provides guidance, wisdom, encouragement and support throughout my journey.</p><div class="gallery" id="parentsGallery"></div></article>
+  <article class="card"><h3>My Community</h3><p>My community shapes my identity through unity, cooperation, respect and culture.</p><div class="gallery" id="communityGallery"></div></article>
+ </div>
+ <p class="note">Add approved photographs to the images folder and place their paths in the matching gallery list in the code.</p>
+</section></div>
+<footer><h2>Jared Madyera Eliud</h2><p>My Life. My Dreams. My Future.</p><p>© <span id="year"></span> Jared Madyera Eliud. All rights reserved.</p></footer>
+<a class="back-top" href="#" aria-label="Back to top">↑</a>
+<script src="site.js"></script>
 </body>
 </html>
