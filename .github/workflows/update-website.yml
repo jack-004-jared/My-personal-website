@@ -1,0 +1,79 @@
+
+name: Update My Website
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile_name:
+        description: "Your name"
+        required: false
+        type: string
+      about:
+        description: "About Me"
+        required: false
+        type: string
+      skills:
+        description: "Your skills"
+        required: false
+        type: string
+      education:
+        description: "Your education"
+        required: false
+        type: string
+      email:
+        description: "Your contact email"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v4
+
+      - name: Save information
+        env:
+          PROFILE_NAME: ${{ inputs.profile_name }}
+          ABOUT: ${{ inputs.about }}
+          SKILLS: ${{ inputs.skills }}
+          EDUCATION: ${{ inputs.education }}
+          EMAIL: ${{ inputs.email }}
+        run: |
+          python - <<'PY'
+          import json, os
+
+          path = "content.json"
+          try:
+              with open(path, encoding="utf-8") as f:
+                  data = json.load(f)
+          except (FileNotFoundError, json.JSONDecodeError):
+              data = {}
+
+          for key, env in {
+              "profile_name": "PROFILE_NAME",
+              "about": "ABOUT",
+              "skills": "SKILLS",
+              "education": "EDUCATION",
+              "email": "EMAIL"
+          }.items():
+              value = os.environ.get(env, "").strip()
+              if value:
+                  data[key] = value
+
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2, ensure_ascii=False)
+          PY
+
+      - name: Publish changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content.json
+          git diff --cached --quiet || (
+            git commit -m "Update website information"
+            git push
+          )
