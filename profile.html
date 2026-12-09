@@ -21,4 +21,28 @@
 </main>
 <footer><h2>Jared Madyera Eliud</h2><p>My Life. My Dreams. My Future.</p><small>© <span id="year"></span> Jared Madyera Eliud</small></footer>
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+     section.append(heading, paragraph);
+    }
+
+    addItem("About Me", data.about);
+    addItem("Skills", data.skills);
+    addItem("Education", data.education);
+
+    if (data.email) {
+      const heading = document.createElement("h3");
+      heading.textContent = "Contact";
+
+      const link = document.createElement("a");
+      link.href = "mailto:" + data.email;
+      link.textContent = data.email;
+
+      section.append(heading, link);
+    }
+
+    if (section.children.length && main) {
+      main.appendChild(section);
+    }
+  })
+  .catch(error => console.log("Could not load profile information:", error));
+</script> 
 </body></html>
