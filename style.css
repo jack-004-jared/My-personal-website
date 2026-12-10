@@ -15,8 +15,7 @@
 .site-header{position:sticky;top:0;z-index:10;background:#151e40f5;backdrop-filter:blur(12px);padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 7px 24px #0c153322}
 .brand{font:700 1.7rem "Playfair Display",serif;color:white;text-decoration:none}.brand span{color:#ff80b5}
 nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}nav a{color:#e9edff;text-decoration:none;padding:8px 10px;border-radius:20px;font-size:.82rem;font-weight:700}nav a:hover,nav a[aria-current=page]{background:var(--pink);color:white}
-main{width:min(1120px,92%);margin:36px auto 60px;min-height:60vh}.hero,.
-page-hero{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:32px;padding:clamp(26px,5vw,58px);border-radius:26px;color:white;background:radial-gradient(circle at 85% 15%,#e84c91aa,transparent 30%),linear-gradient(125deg,#111936,#3456d1 60%,#7652d6);box-shadow:0 18px 50px #15234a24}
+main{width:min(1120px,92%);margin:36px auto 60px;min-height:60vh}.hero,.page-hero{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:32px;padding:clamp(26px,5vw,58px);border-radius:26px;color:white;background:radial-gradient(circle at 85% 15%,#e84c91aa,transparent 30%),linear-gradient(125deg,#111936,#3456d1 60%,#7652d6);box-shadow:0 18px 50px #15234a24}
 .hero h1,.page-hero h1{font:700 clamp(2.3rem,6vw,4.4rem)/1.08 "Playfair Display",serif;margin:10px 0 18px}.hero h1 span{color:#ffb1d1}.hero p,.page-hero p{color:#e3eaff;max-width:650px}.eyebrow{font-size:.75rem;letter-spacing:.16em;font-weight:700;color:#aef2f2!important}.hero-img,.page-hero img{width:100%;height:290px;object-fit:cover;border-radius:22px;border:5px solid #ffffff40;box-shadow:0 15px 40px #090f2d55}.portrait{max-width:250px!important;height:250px!important;border-radius:50%!important;justify-self:center}
 .button{display:inline-block;border:0;border-radius:25px;background:var(--pink);color:white;text-decoration:none;padding:11px 19px;font:700 .95rem "DM Sans",sans-serif;cursor:pointer;margin:8px 6px 0 0}.button:hover{filter:brightness(1.08);transform:translateY(-2px)}.ghost{background:transparent;border:1px solid #ffffff9c}.ghost-dark{background:#17234d}
 .panel{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,38px);margin-top:24px;box-shadow:0 12px 36px #17213b0b}.panel h2{font:700 1.8rem "Playfair Display",serif;color:#263d91;margin:0 0 12px}.panel h2:not(:first-child){margin-top:28px}
@@ -28,3 +27,18 @@ label{display:block;font-weight:700;font-size:.9rem;margin-top:13px}input,textar
 footer{text-align:center;background:#0b1026;color:#e5eaff;padding:38px 20px}footer h2{font:700 1.7rem "Playfair Display",serif;margin:0}footer small{color:#aeb8d7}
 @media(max-width:850px){.site-header{align-items:flex-start;flex-direction:column}nav{justify-content:flex-start}.hero,.page-hero{grid-template-columns:1fr}.hero-img,.page-hero img{height:220px}.portrait{justify-self:start}}
 @media(max-width:520px){.topbar{flex-direction:column}.site-header{position:static}nav a{font-size:.78rem;padding:7px 8px}.hero,.page-hero{padding:24px}.hero h1,.page-hero h1{font-size:2.5rem}}
+
+/* Homepage readability and layout refinements */
+main{width:min(1180px,92%);}
+.hero{grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);}
+.hero p{color:#eef2ff;}
+.panel p{color:#34415e;}
+.explore-section{margin-top:26px;}
+.explore-section>h2{font:700 1.8rem "Playfair Display",serif;color:#263d91;margin:0 0 14px;}
+.explore-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+.explore-card{display:block;background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;color:var(--ink);text-decoration:none;box-shadow:0 10px 28px #17213b0a;transition:transform .2s,box-shadow .2s;}
+.explore-card:hover{transform:translateY(-4px);box-shadow:0 15px 32px #17213b18;}
+.explore-card h3{margin:0 0 7px;color:#2d469a;font:700 1.15rem "Playfair Display",serif;}
+.explore-card p{margin:0;color:#4b5873;font-size:.92rem;line-height:1.6;}
+@media(max-width:850px){.hero{grid-template-columns:1fr;}.explore-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:520px){.explore-grid{grid-template-columns:1fr;}}
