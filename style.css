@@ -1,10 +1,13 @@
-.hero-img {
+.hero img.hero-img {
     width: 100%;
-    height: auto;
+    height: auto !important;
     max-width: 100%;
-    object-fit: contain;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
     object-position: center;
     display: block;
+    align-self: start;
 }
 :root{--navy:#111936;--blue:#3456d1;--purple:#7552d6;--pink:#e84c91;--cyan:#19a9b5;--ink:#1d2947;--muted:#68738b;--paper:#f3f5fb;--line:#e1e6f1}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "DM Sans",Arial,sans-serif}
