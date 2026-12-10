@@ -2,21 +2,33 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111936">
+<meta name="description" content="Explore the personal website and journey of Jared Madyera Eliud, a student, technology enthusiast and lifelong learner.">
 <title>Home | Jared Madyera Eliud</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head><body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <div class="topbar"><strong>JARED MADYERA ELIUD</strong><span>My Life · My Journey</span></div>
-<header class="site-header"><a class="brand" href="index.html">JME<span>.</span></a><nav><a href="index.html" aria-current="page">Home</a><a href="profile.html">Profile</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="documents.html">Documents</a><a href="posts.html">Posts</a><a href="friends.html">Friends & Family</a><a href="education.html">Education</a><a href="hometown.html">Hometown</a><a href="contact.html">Contact</a></nav></header>
-<main>
+<header class="site-header"><a class="brand" href="index.html" aria-label="Jared Madyera Eliud home">JME<span>.</span></a><nav aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="profile.html">Profile</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="documents.html">Documents</a><a href="posts.html">Posts</a><a href="friends.html">Friends &amp; Family</a><a href="education.html">Education</a><a href="hometown.html">Hometown</a><a href="contact.html">Contact</a></nav></header>
+<main id="main-content">
 <section class="hero">
   <div><p class="eyebrow">STUDENT · TECHNOLOGY ENTHUSIAST · LIFELONG LEARNER</p>
   <h1>Welcome to<br><span>My World.</span></h1>
   <p>Welcome to my digital space. Explore my background, interests, education, achievements and the things I share along my journey.</p>
   <a class="button" href="profile.html">Explore My Profile</a> <a class="button ghost" href="posts.html">Read My Posts</a></div>
- <img class="hero-img" src="images/home-profile.png" alt="Jared in a blue suit">
+  <img class="hero-img" src="images/home-profile.png" alt="Jared wearing a blue suit and red tie">
+</section>
 <section class="panel"><h2>Welcome</h2><p>This website is a place to share my journey, learning experiences, interests and updates. Visitors can explore each page using the menu above.</p></section>
+<section class="explore-section" aria-labelledby="explore-heading">
+  <h2 id="explore-heading">Explore My Website</h2>
+  <div class="explore-grid">
+    <a class="explore-card" href="education.html"><h3>Education</h3><p>Discover my academic journey and learning experiences.</p></a>
+    <a class="explore-card" href="skills.html"><h3>Skills &amp; Interests</h3><p>Explore the abilities and topics I am developing.</p></a>
+    <a class="explore-card" href="posts.html"><h3>My Posts</h3><p>Read updates, reflections and things I share.</p></a>
+    <a class="explore-card" href="contact.html"><h3>Get in Touch</h3><p>Find ways to connect and reach out to me.</p></a>
+  </div>
+</section>
 </main>
 <footer><h2>Jared Madyera Eliud</h2><p>My Life. My Dreams. My Future.</p><small>© <span id="year"></span> Jared Madyera Eliud</small></footer>
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
