@@ -42,3 +42,31 @@ main{width:min(1180px,92%);}
 .explore-card p{margin:0;color:#4b5873;font-size:.92rem;line-height:1.6;}
 @media(max-width:850px){.hero{grid-template-columns:1fr;}.explore-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:520px){.explore-grid{grid-template-columns:1fr;}}
+
+
+/* Site-wide text visibility improvements across every page */
+body{color:#26334f;font-size:16px;line-height:1.75;}
+main p,main li,main dd,main dt{color:#34415e;}
+main p{font-size:1rem;}
+main strong{color:#1c2b4c;}
+.panel p,.panel li,.post-card p,.timeline article p{color:#34415e;}
+.panel h2,.post-card h3,.explore-section>h2{color:#203d91;}
+.hero p,.page-hero p{color:#f1f4ff;}
+.hero .eyebrow,.page-hero .eyebrow{color:#baf7f5!important;}
+.muted,.post-card small,.contact-links span{color:#4b5873!important;}
+.facts small{color:#465574;font-size:.8rem;font-weight:700;}
+.facts strong{color:#17264a;font-size:1.04rem;line-height:1.55;}
+.timeline article{color:#26334f;}
+.timeline article h2{color:#203d91;}
+.tags span{color:#263f94;}
+main a:not(.button):not(.explore-card){color:#2348ad;text-decoration-thickness:1px;text-underline-offset:3px;}
+main a:not(.button):not(.explore-card):hover{color:#142b76;}
+label{color:#263653;font-size:.96rem;}
+input,textarea{color:#1d2947;background:#fff;border:1px solid #aebbd2;}
+input::placeholder,textarea::placeholder{color:#68758e;opacity:1;}
+input:focus,textarea:focus{outline:3px solid #3456d155;border-color:#3456d1;}
+button:focus-visible,a:focus-visible{outline:3px solid #ff80b5;outline-offset:3px;}
+footer p{color:#e5eaff;}
+footer small{color:#c5cde3;}
+nav a{color:#f4f6ff;}
+@media(max-width:520px){body{font-size:16px;}main p,main li{font-size:1rem;}}
