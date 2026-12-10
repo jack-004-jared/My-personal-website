@@ -1,9 +1,10 @@
-.page-hero img {
-    width: 320px;
-    height: 320px;
-    object-fit: cover;
+.hero-img {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
     object-position: center;
-    border-radius: 18px;
+    display: block;
 }
 :root{--navy:#111936;--blue:#3456d1;--purple:#7552d6;--pink:#e84c91;--cyan:#19a9b5;--ink:#1d2947;--muted:#68738b;--paper:#f3f5fb;--line:#e1e6f1}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "DM Sans",Arial,sans-serif}
