@@ -1,7 +1,8 @@
 .page-hero img {
-    width: 320px;
-    height: 320px;
-    object-fit: cover;
+    width: 100%;
+    max-width: 450px;
+    height: 280px;
+    object-fit: contain;
     object-position: center;
     border-radius: 18px;
 }
