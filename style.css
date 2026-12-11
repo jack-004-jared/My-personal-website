@@ -143,3 +143,18 @@ nav a{color:#f4f6ff;}
     gap:28px;
   }
 }
+
+
+/* Enlarge the blue Skills page hero panel only */
+.skills-page .page-hero{
+  min-height:760px;
+  padding:clamp(54px,7vw,96px);
+  gap:clamp(36px,5vw,64px);
+}
+@media(max-width:850px){
+  .skills-page .page-hero{
+    min-height:0;
+    padding:36px 28px;
+    gap:28px;
+  }
+}
