@@ -70,3 +70,29 @@ footer p{color:#e5eaff;}
 footer small{color:#c5cde3;}
 nav a{color:#f4f6ff;}
 @media(max-width:520px){body{font-size:16px;}main p,main li{font-size:1rem;}}
+
+
+/* Profile portrait: larger square image, without changing other page photos */
+.profile-page .page-hero{
+  grid-template-columns:minmax(340px,460px) minmax(0,1fr);
+  justify-content:center;
+}
+.profile-page .page-hero .portrait{
+  width:100%!important;
+  max-width:460px!important;
+  height:460px!important;
+  aspect-ratio:1 / 1;
+  object-fit:cover!important;
+  object-position:center;
+  border-radius:18px!important;
+  justify-self:center;
+}
+@media(max-width:850px){
+  .profile-page .page-hero{grid-template-columns:minmax(0,1fr);}
+  .profile-page .page-hero .portrait{
+    width:min(100%,420px)!important;
+    max-width:420px!important;
+    height:auto!important;
+    aspect-ratio:1 / 1;
+  }
+}
