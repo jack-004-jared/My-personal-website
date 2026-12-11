@@ -288,3 +288,20 @@ nav a{color:#f4f6ff;}
   .skills-page .cards .panel:last-child{grid-column:auto;}
   .skills-page .cards .panel{min-height:0;padding:27px 22px;}
 }
+
+
+/* Skills banner: fit the selected creative design photo cleanly */
+.skills-page .page-hero img{
+  display:block;
+  width:100%;
+  height:clamp(280px, 34vw, 440px);
+  object-fit:cover;
+  object-position:center;
+  border-radius:22px;
+}
+@media(max-width:850px){
+  .skills-page .page-hero img{height:300px;}
+}
+@media(max-width:560px){
+  .skills-page .page-hero img{height:230px;}
+}
