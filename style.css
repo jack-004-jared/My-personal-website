@@ -128,3 +128,18 @@ nav a{color:#f4f6ff;}
     padding:32px;
   }
 }
+
+
+/* Further enlarge the blue Profile panel only */
+.profile-page .page-hero{
+  min-height:760px;
+  padding:clamp(54px,7vw,96px);
+  gap:clamp(36px,5vw,64px);
+}
+@media(max-width:850px){
+  .profile-page .page-hero{
+    min-height:0;
+    padding:36px 28px;
+    gap:28px;
+  }
+}
