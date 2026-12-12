@@ -6,14 +6,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-</head><body>
+</head><body class="about-page">
 <div class="topbar"><strong>JARED MADYERA ELIUD</strong><span>My Life · My Journey</span></div>
 <header class="site-header"><a class="brand" href="index.html">JME<span>.</span></a><nav><a href="index.html">Home</a><a href="profile.html">Profile</a><a href="about.html" aria-current="page">About</a><a href="skills.html">Skills</a><a href="documents.html">Documents</a><a href="posts.html">Posts</a><a href="friends.html">Friends & Family</a><a href="education.html">Education</a><a href="hometown.html">Hometown</a><a href="contact.html">Contact</a></nav></header>
 <main>
 <section class="page-hero"><div><p class="eyebrow">MY STORY · MY VALUES · MY DIRECTION</p><h1>About Me</h1><p>Learning, growing and working towards my future.</p></div>
 <img src="images/about-photo.png" alt="Jared Madyera Eliud"> 
 </section>
-<section class="panel"><h2>My Story</h2><p>My name is Jared. I am an ambitious individual who believes in education, creativity, innovation and personal development. I enjoy learning new things, developing technological skills and working towards my future goals.</p><h2>What matters to me</h2><div class="tags"><span>Education</span><span>Creativity</span><span>Innovation</span><span>Personal growth</span></div></section>
+<section class="about-content">
+  <article class="panel about-story"><p class="eyebrow">A LITTLE ABOUT ME</p><h2>My Story</h2><p>My name is Jared. I am an ambitious individual who believes in education, creativity, innovation and personal development. I enjoy learning new things, developing technological skills and working towards my future goals.</p></article>
+  <article class="panel about-values"><p class="eyebrow">MY GUIDING PRINCIPLES</p><h2>What matters to me</h2><div class="value-grid">
+    <div class="value-card"><span>01</span><strong>Education</strong><p>Building knowledge and learning every day.</p></div>
+    <div class="value-card"><span>02</span><strong>Creativity</strong><p>Exploring ideas and finding new ways to express them.</p></div>
+    <div class="value-card"><span>03</span><strong>Innovation</strong><p>Using technology and ideas to make a difference.</p></div>
+    <div class="value-card"><span>04</span><strong>Personal growth</strong><p>Developing my abilities and working towards my goals.</p></div>
+  </div></article>
+</section>
 </main>
 <footer><h2>Jared Madyera Eliud</h2><p>My Life. My Dreams. My Future.</p><small>© <span id="year"></span> Jared Madyera Eliud</small></footer>
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
