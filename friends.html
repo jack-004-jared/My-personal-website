@@ -6,12 +6,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-</head><body>
+</head><body class="friends-page">
 <div class="topbar"><strong>JARED MADYERA ELIUD</strong><span>My Life · My Journey</span></div>
 <header class="site-header"><a class="brand" href="index.html">JME<span>.</span></a><nav><a href="index.html">Home</a><a href="profile.html">Profile</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="documents.html">Documents</a><a href="posts.html">Posts</a><a href="friends.html" aria-current="page">Friends & Family</a><a href="education.html">Education</a><a href="hometown.html">Hometown</a><a href="contact.html">Contact</a></nav></header>
 <main>
 <section class="page-hero"><div><p class="eyebrow">PEOPLE AND MEMORIES</p><h1>Friends & Family</h1><p>Appreciating friendship, family and community.</p></div><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85" alt="Friends spending time together"></section>
-<section class="panel"><h2>Friends</h2><p>Friends make life enjoyable through teamwork, encouragement and shared experiences.</p><h2>Family</h2><p>Family can provide guidance, wisdom, encouragement and support throughout life's journey.</p><h2>Community</h2><p>Community brings people together through unity, cooperation, respect and culture.</p><p class="muted">Only upload photos you have permission to share. Add approved pictures to the images folder when you are ready.</p></section>
+<section class="friends-intro">
+  <p class="eyebrow">THE PEOPLE WHO MAKE LIFE MEANINGFUL</p>
+  <h2>People, connection and belonging</h2>
+  <p>Life is enriched by the people who encourage us, share our experiences and help us grow. This page celebrates the importance of friendship, family and community.</p>
+</section>
+<section class="friends-grid" aria-label="Friends, family and community">
+  <article class="friends-card"><span class="friends-icon" aria-hidden="true">♡</span><h2>Friends</h2><p>Friends make life enjoyable through teamwork, encouragement and shared experiences. True friendship grows through trust, kindness and support.</p></article>
+  <article class="friends-card"><span class="friends-icon" aria-hidden="true">⌂</span><h2>Family</h2><p>Family can provide guidance, wisdom, encouragement and support throughout life's journey. Family bonds remind us that we are not alone.</p></article>
+  <article class="friends-card"><span class="friends-icon" aria-hidden="true">✦</span><h2>Community</h2><p>Community brings people together through unity, cooperation, respect and culture. Strong communities create opportunities to learn and help one another.</p></article>
+</section>
+<section class="friends-note"><strong>Memories worth keeping</strong><p>Photos and shared moments can help tell the story of the people who matter. Only share pictures when you have permission from the people shown.</p></section>
 </main>
 <footer><h2>Jared Madyera Eliud</h2><p>My Life. My Dreams. My Future.</p><small>© <span id="year"></span> Jared Madyera Eliud</small></footer>
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
