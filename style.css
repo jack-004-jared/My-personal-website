@@ -305,3 +305,76 @@ nav a{color:#f4f6ff;}
 @media(max-width:560px){
   .skills-page .page-hero img{height:230px;}
 }
+
+
+/* About page layout and value cards */
+.about-page .page-hero{
+  min-height:440px;
+  grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);
+  gap:clamp(28px,4vw,52px);
+}
+.about-page .page-hero img{
+  width:100%;
+  height:340px;
+  object-fit:cover;
+  object-position:center;
+  border:6px solid #ffffff45;
+  border-radius:24px;
+  box-shadow:0 20px 48px #080f2b55;
+}
+.about-content{
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:22px;
+  align-items:stretch;
+  margin-top:26px;
+}
+.about-content .panel{
+  margin-top:0;
+  padding:clamp(24px,3.5vw,38px);
+}
+.about-content .eyebrow{
+  margin:0 0 10px;
+  color:#3456d1!important;
+}
+.about-story{
+  background:linear-gradient(150deg,#fff,#f1f5ff);
+  border-top:5px solid #3456d1;
+}
+.about-story>p:last-child{
+  font-size:1.08rem;
+  line-height:1.9;
+  color:#34415e;
+}
+.about-values{border-top:5px solid #19a9b5;}
+.value-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  margin-top:18px;
+}
+.value-card{
+  padding:17px;
+  border:1px solid #e1e8f5;
+  border-radius:15px;
+  background:#f6f8ff;
+}
+.value-card span{
+  display:block;
+  margin-bottom:9px;
+  color:#3456d1;
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:.12em;
+}
+.value-card strong{display:block;color:#203d91;font-size:1.02rem;}
+.value-card p{margin:6px 0 0;font-size:.9rem;line-height:1.6;color:#4b5873;}
+@media(max-width:850px){
+  .about-page .page-hero{grid-template-columns:1fr;min-height:0;}
+  .about-page .page-hero img{height:300px;}
+  .about-content{grid-template-columns:1fr;}
+}
+@media(max-width:520px){
+  .about-page .page-hero img{height:230px;}
+  .value-grid{grid-template-columns:1fr;}
+}
