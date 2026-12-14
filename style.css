@@ -627,3 +627,24 @@ body.documents-page{
     background-attachment:scroll !important;
   }
 }
+
+
+/* Posts page: cinematic city-lights background; preserve all existing post content. */
+html.posts-page{
+  min-height:100%;
+  background:
+    linear-gradient(rgba(7,15,39,.48),rgba(7,15,39,.56)),
+    url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2200&q=85") center center / cover fixed no-repeat !important;
+  background-color:#111936 !important;
+}
+body.posts-page{
+  min-height:100vh;
+  background:transparent !important;
+}
+body.posts-page .page-hero,
+body.posts-page .panel{
+  position:relative;
+}
+@media(max-width:700px){
+  html.posts-page{background-attachment:scroll !important;}
+}
