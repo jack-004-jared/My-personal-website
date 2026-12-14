@@ -678,3 +678,69 @@ body.friends-page::before{
 @media(max-width:700px){
   body.friends-page::before{position:absolute;min-height:100vh;}
 }
+
+
+/* Reliable persistent page backgrounds: paint them on the root canvas. */
+html.home-page,
+html.profile-page,
+html.about-page,
+html.skills-page,
+html.documents-page,
+html.posts-page,
+html.friends-page{
+  min-height:100%;
+  background-color:#111936 !important;
+  background-position:center center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  background-attachment:fixed !important;
+}
+html.home-page{
+  background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.36)),url("./images/home-background.jpg") !important;
+}
+html.profile-page{
+  background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/profile-background.jpg") !important;
+}
+html.about-page{
+  background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.30)),url("./images/about-background.jpg") !important;
+}
+html.skills-page{
+  background-image:linear-gradient(rgba(8,16,42,.32),rgba(8,16,42,.32)),url("./images/skills-background.png") !important;
+}
+html.documents-page{
+  background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/documents-background.png") !important;
+}
+html.posts-page{
+  background-image:linear-gradient(rgba(7,15,39,.48),rgba(7,15,39,.56)),url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2200&q=85"),url("./images/home-background.jpg") !important;
+}
+html.friends-page{
+  background-image:linear-gradient(rgba(8,16,42,.42),rgba(8,16,42,.48)),url("./images/friends-garden.jpg") !important;
+}
+body.home-page,
+body.profile-page,
+body.about-page,
+body.skills-page,
+body.documents-page,
+body.posts-page,
+body.friends-page{
+  min-height:100vh;
+  background:transparent !important;
+}
+body.home-page::before,
+body.profile-page::before,
+body.about-page::before,
+body.skills-page::before,
+body.friends-page::before{
+  content:none !important;
+}
+@media(max-width:700px){
+  html.home-page,
+  html.profile-page,
+  html.about-page,
+  html.skills-page,
+  html.documents-page,
+  html.posts-page,
+  html.friends-page{
+    background-attachment:scroll !important;
+  }
+}
