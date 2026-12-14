@@ -514,3 +514,21 @@ footer a{
 .home-page footer a:hover{
   color:#67d7ff !important;
 }
+
+
+/* Home page footer: high-contrast navy background with light text */
+body.home-page footer{
+  background:#111936 !important;
+  color:#ffffff !important;
+  border-top:3px solid #3b82f6;
+  padding:28px 20px;
+}
+body.home-page footer h2,
+body.home-page footer p,
+body.home-page footer small,
+body.home-page footer a{
+  color:#ffffff !important;
+}
+body.home-page footer a:hover{
+  color:#8fc5ff !important;
+}
