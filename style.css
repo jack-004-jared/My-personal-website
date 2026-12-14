@@ -744,3 +744,22 @@ body.friends-page::before{
     background-attachment:scroll !important;
   }
 }
+
+
+/* Final background cleanup: use one local background layer per page.
+   This prevents older pseudo-element backgrounds from painting a second copy. */
+body.home-page::before,
+body.profile-page::before,
+body.about-page::before,
+body.skills-page::before,
+body.friends-page::before{
+  content:none !important;
+  display:none !important;
+}
+
+/* Keep the Posts background local so it does not depend on an external image host. */
+html.posts-page{
+  background-image:
+    linear-gradient(rgba(7,15,39,.48),rgba(7,15,39,.56)),
+    url("./images/home-background.jpg") !important;
+}
