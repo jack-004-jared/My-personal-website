@@ -1,5 +1,5 @@
 /* Cache all local site backgrounds and page photographs for reliable repeat visits. */
-const CACHE_NAME = "jme-site-images-v5";
+const CACHE_NAME = "jme-site-images-v6";
 const IMAGE_FILES = [
   "./images/home-background.jpg",
   "./images/profile-background.jpg",
@@ -24,7 +24,11 @@ const IMAGE_FILES = [
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(IMAGE_FILES);
+    // Cache each image independently so one missing asset cannot cancel installation.
+    await Promise.allSettled(IMAGE_FILES.map(async file => {
+      const response = await fetch(file, { cache: "reload" });
+      if (response.ok) await cache.put(file, response);
+    }));
     await self.skipWaiting();
   })());
 });
