@@ -1,5 +1,5 @@
 /* Cache all local site backgrounds and page photographs for reliable repeat visits. */
-const CACHE_NAME = "jme-site-images-v3";
+const CACHE_NAME = "jme-site-images-v4";
 const IMAGE_FILES = [
   "./images/home-background.jpg",
   "./images/profile-background.jpg",
@@ -17,7 +17,8 @@ const IMAGE_FILES = [
   "./images/garsen-hometown.png",
   "./images/contact-us.png",
   "./images/ghgh.png",
-  "./images/christmas-card-2027.png"
+  "./images/christmas-card-2027.png",
+  "./images/posts-profile.webp"
 ];
 
 self.addEventListener("install", event => {
