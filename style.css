@@ -648,3 +648,33 @@ body.posts-page .panel{
 @media(max-width:700px){
   html.posts-page{background-attachment:scroll !important;}
 }
+
+
+/* Friends & Family page: use the garden photo as the full page background, not as a hero portrait. */
+html.friends-page{
+  min-height:100%;
+  background:#111936;
+}
+body.friends-page{
+  position:relative;
+  isolation:isolate;
+  min-height:100vh;
+  background:transparent !important;
+}
+body.friends-page::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    linear-gradient(rgba(8,16,42,.42),rgba(8,16,42,.48)),
+    url("./images/friends-garden.jpg") center center / cover no-repeat;
+}
+.friends-page .page-hero{
+  grid-template-columns:1fr;
+  background:linear-gradient(125deg,#111936eF,#3456d1d9 60%,#7652d6d9);
+}
+@media(max-width:700px){
+  body.friends-page::before{position:absolute;min-height:100vh;}
+}
