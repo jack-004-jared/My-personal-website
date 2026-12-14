@@ -763,3 +763,46 @@ html.posts-page{
     linear-gradient(rgba(7,15,39,.48),rgba(7,15,39,.56)),
     url("./images/home-background.jpg") !important;
 }
+
+
+/* FIX: page classes are on BODY, so paint the backgrounds on BODY itself. */
+body.home-page,
+body.profile-page,
+body.about-page,
+body.skills-page,
+body.documents-page,
+body.posts-page,
+body.friends-page{
+  background-color:#111936 !important;
+  background-position:center center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  background-attachment:fixed !important;
+}
+body.home-page{
+  background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.36)),url("./images/home-background.jpg") !important;
+}
+body.profile-page{
+  background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/profile-background.jpg") !important;
+}
+body.about-page{
+  background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.30)),url("./images/about-background.jpg") !important;
+}
+body.skills-page{
+  background-image:linear-gradient(rgba(8,16,42,.32),rgba(8,16,42,.32)),url("./images/skills-background.png") !important;
+}
+body.documents-page{
+  background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/documents-background.png") !important;
+}
+body.posts-page{
+  background-image:linear-gradient(rgba(7,15,39,.48),rgba(7,15,39,.56)),url("./images/home-background.jpg") !important;
+}
+body.friends-page{
+  background-image:linear-gradient(rgba(8,16,42,.42),rgba(8,16,42,.48)),url("./images/friends-garden.jpg") !important;
+}
+@media(max-width:768px){
+  body.home-page,body.profile-page,body.about-page,body.skills-page,
+  body.documents-page,body.posts-page,body.friends-page{
+    background-attachment:scroll !important;
+  }
+}
