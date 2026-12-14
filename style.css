@@ -672,7 +672,7 @@ body.friends-page::before{
     url("./images/friends-garden.jpg") center center / cover no-repeat;
 }
 .friends-page .page-hero{
-  grid-template-columns:1fr;
+  grid-template-columns:1.2fr .8fr;
   background:linear-gradient(125deg,#111936eF,#3456d1d9 60%,#7652d6d9);
 }
 @media(max-width:700px){
