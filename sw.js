@@ -41,7 +41,7 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin ||
-      !/\\.(png|jpe?g|webp|gif|svg)$/i.test(url.pathname)) return;
+      !["png","jpg","jpeg","webp","gif","svg"].includes(url.pathname.split(".").pop().toLowerCase())) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
