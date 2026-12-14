@@ -610,29 +610,20 @@ body.skills-page::before{
 }
 
 
-/* Documents page: reliably display the full-page background behind all content. */
-html.documents-page,
-body.documents-page{
+/* Documents page: apply the background to the root canvas for reliable display. */
+html.documents-page{
   min-height:100%;
+  background:
+    linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),
+    url("./images/documents-background.png") center center / cover fixed no-repeat !important;
+  background-color:#111936 !important;
 }
 body.documents-page{
-  position:relative;
-  isolation:isolate;
+  min-height:100vh;
   background:transparent !important;
 }
-body.documents-page::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  background:
-    linear-gradient(rgba(8,16,42,.34),rgba(8,16,42,.34)),
-    url("./images/documents-background.png") center center / cover no-repeat;
-}
 @media(max-width:700px){
-  body.documents-page::before{
-    position:absolute;
-    min-height:100vh;
+  html.documents-page{
+    background-attachment:scroll !important;
   }
 }
