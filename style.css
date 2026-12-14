@@ -583,3 +583,28 @@ body.about-page::before{
     min-height:100vh;
   }
 }
+
+
+
+/* Skills page: technology-themed background; preserve existing skills content and layout. */
+body.skills-page{
+  position:relative;
+  isolation:isolate;
+  background:transparent !important;
+}
+body.skills-page::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    linear-gradient(rgba(8,16,42,.32),rgba(8,16,42,.32)),
+    url("./images/skills-background.png") center center / cover no-repeat;
+}
+@media(max-width:700px){
+  body.skills-page::before{
+    position:absolute;
+    min-height:100vh;
+  }
+}
