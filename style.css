@@ -610,25 +610,15 @@ body.skills-page::before{
 }
 
 
-/* Documents page: clean shelves of files as the page background. */
+/* Documents page: show the shelves background directly on the page. */
 body.documents-page{
-  position:relative;
-  isolation:isolate;
-  background:transparent !important;
-}
-body.documents-page::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
   background:
     linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.30)),
-    url("./images/documents-background.png") center center / cover no-repeat;
+    url("./images/documents-background.png") center center / cover fixed no-repeat !important;
+  background-color:#111936 !important;
 }
 @media(max-width:700px){
-  body.documents-page::before{
-    position:absolute;
-    min-height:100vh;
+  body.documents-page{
+    background-attachment:scroll !important;
   }
 }
