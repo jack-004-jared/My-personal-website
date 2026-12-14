@@ -412,3 +412,14 @@ body:not(.profile-page) footer{margin-top:36px;}
 .friends-note p{margin:5px 0 0;color:#35566a;}
 @media(max-width:850px){.friends-grid{grid-template-columns:1fr 1fr;}.friends-page .page-hero img{height:280px;}}
 @media(max-width:560px){.friends-grid{grid-template-columns:1fr;}.friends-page .page-hero img{height:220px;}.friends-card{padding:24px;}}
+
+
+/* Home page city-and-road photo background */
+body.home-page{
+  background:
+    linear-gradient(rgba(8,16,42,.62),rgba(8,16,42,.62)),
+    url("images/home-background.jpg") center center / cover fixed no-repeat;
+}
+@media(max-width:700px){
+  body.home-page{background-attachment:scroll;}
+}
