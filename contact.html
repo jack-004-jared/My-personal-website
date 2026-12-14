@@ -5,33 +5,26 @@
 <title>Contact | Jared Madyera Eliud</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=site-fix-6">
+<link rel="stylesheet" href="style.css?v=contact-form-live-1">
 </head><body class="contact-page">
 <div class="topbar"><strong>JARED MADYERA ELIUD</strong><span>My Life · My Journey</span></div>
 <header class="site-header"><a class="brand" href="index.html">JME<span>.</span></a><nav><a href="index.html">Home</a><a href="profile.html">Profile</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="documents.html">Documents</a><a href="posts.html">Posts</a><a href="friends.html">Friends & Family</a><a href="education.html">Education</a><a href="hometown.html">Hometown</a><a href="contact.html" aria-current="page">Contact</a></nav></header>
 <main>
 <section class="page-hero"><div><p class="eyebrow">GET IN TOUCH</p><h1>Send Me a Message</h1><p>Use the form below to prepare an email message.</p></div><img src="images/contact-us.png" alt="Contact Us – email, phone and location communication" style="width:100%;height:290px;object-fit:cover;border-radius:22px;border:5px solid #ffffff40;background:#ffffff;box-sizing:border-box"></section>
 <section class="panel contact-panel"><h2>Message Form</h2>
-<form id="message-form">
+<form id="message-form" action="https://formsubmit.co/jaredeliud128@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New message from your JME website">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 <label for="visitor-name">Your name</label><input id="visitor-name" name="name" required maxlength="80" placeholder="Enter your name">
 <label for="visitor-email">Your email address</label><input id="visitor-email" name="email" type="email" required maxlength="120" placeholder="Enter your email">
 <label for="visitor-message">Your message</label><textarea id="visitor-message" name="message" required maxlength="3000" placeholder="Write your message here"></textarea>
-<button class="button" type="submit">Prepare Email</button>
+<button class="button" type="submit">Send Message</button>
 </form>
-<p class="muted">When you press the button, your email app will open with the message ready. You must press Send in that app. If no email app opens, send an email directly to <a href="mailto:jaredeliud128@gmail.com">jaredeliud128@gmail.com</a>.</p>
-<div class="contact-links"><a class="button ghost-dark" href="mailto:jaredeliud128@gmail.com">Email Me</a><span>WhatsApp can be added when you have access to a phone.</span></div>
+<p class="muted">Your message will be sent securely to Jared. After submitting, you will see a confirmation page. You can reply to the confirmation email if you need to follow up.</p>
+<div class="contact-links"><a class="button ghost-dark" href="mailto:jaredeliud128@gmail.com">Email Me</a></div>
 </section>
-<script>
-document.getElementById("message-form").addEventListener("submit", function(event) {
-  event.preventDefault();
-  const name = document.getElementById("visitor-name").value.trim();
-  const email = document.getElementById("visitor-email").value.trim();
-  const message = document.getElementById("visitor-message").value.trim();
-  const subject = encodeURIComponent("Website message from " + name);
-  const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message);
-  window.location.href = "mailto:jaredeliud128@gmail.com?subject=" + subject + "&body=" + body;
-});
-</script>
+
 </main>
 <footer><h2>Jared Madyera Eliud</h2><p>My Life. My Dreams. My Future.</p><small>© <span id="year"></span> Jared Madyera Eliud</small></footer>
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
