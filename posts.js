@@ -19,7 +19,7 @@ fetch("posts.json")
       const date = document.createElement("small");
       date.textContent = post.date || "";
       const body = document.createElement("p");
-      body.textContent = post.text || "";
+      body.textContent = post.text || post.body || "";
       article.append(title, date, body);
       if (post.image) {
         const image = document.createElement("img");
