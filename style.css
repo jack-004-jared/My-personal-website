@@ -806,3 +806,74 @@ body.friends-page{
     background-attachment:scroll !important;
   }
 }
+
+
+/* Final site-wide corrections: consistent local backgrounds and readable footers. */
+body.home-page,
+body.profile-page,
+body.about-page,
+body.skills-page,
+body.documents-page,
+body.posts-page,
+body.friends-page,
+body.education-page,
+body.hometown-page,
+body.contact-page{
+  min-height:100vh;
+  background-color:#111936 !important;
+  background-position:center center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  background-attachment:fixed !important;
+}
+body.home-page{background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.36)),url("./images/home-background.jpg") !important;}
+body.profile-page{background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/profile-background.jpg") !important;}
+body.about-page{background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.30)),url("./images/about-background.jpg") !important;}
+body.skills-page{background-image:linear-gradient(rgba(8,16,42,.32),rgba(8,16,42,.32)),url("./images/skills-background.png") !important;}
+body.documents-page{background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/documents-background.png") !important;}
+body.posts-page{background-image:linear-gradient(rgba(7,15,39,.48),rgba(7,15,39,.56)),url("./images/home-background.jpg") !important;}
+body.friends-page{background-image:linear-gradient(rgba(8,16,42,.42),rgba(8,16,42,.48)),url("./images/friends-garden.jpg") !important;}
+body.education-page{background-image:linear-gradient(rgba(8,16,42,.38),rgba(8,16,42,.44)),url("./images/education.png") !important;}
+body.hometown-page{background-image:linear-gradient(rgba(8,16,42,.34),rgba(8,16,42,.40)),url("./images/garsen-hometown.png") !important;}
+body.contact-page{background-image:linear-gradient(rgba(8,16,42,.38),rgba(8,16,42,.44)),url("./images/contact-us.png") !important;}
+
+body.home-page::before,
+body.profile-page::before,
+body.about-page::before,
+body.skills-page::before,
+body.documents-page::before,
+body.posts-page::before,
+body.friends-page::before,
+body.education-page::before,
+body.hometown-page::before,
+body.contact-page::before{content:none !important;display:none !important;}
+
+footer,
+body.home-page footer,
+body.profile-page footer,
+body.about-page footer,
+body.skills-page footer,
+body.documents-page footer,
+body.posts-page footer,
+body.friends-page footer,
+body.education-page footer,
+body.hometown-page footer,
+body.contact-page footer{
+  background:#0b1026 !important;
+  color:#eef2ff !important;
+  border-top:3px solid #35b8e8;
+  padding:30px 20px;
+}
+footer h2,footer p,footer small,footer a{
+  color:#eef2ff !important;
+}
+@media(max-width:768px){
+  body.home-page,body.profile-page,body.about-page,body.skills-page,
+  body.documents-page,body.posts-page,body.friends-page,
+  body.education-page,body.hometown-page,body.contact-page{
+    background-attachment:scroll !important;
+  }
+}
+@media(max-width:850px){
+  .profile-page .page-hero{min-height:0;}
+}
