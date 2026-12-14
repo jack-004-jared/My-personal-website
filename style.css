@@ -470,3 +470,16 @@ body.home-page .explore-section{
 @media(max-width:700px){
   body.home-page::before{position:absolute;min-height:100vh;}
 }
+
+
+/* Footer: remove the dark background and use black text */
+footer{
+  background:transparent !important;
+  color:#000000 !important;
+}
+footer h2,
+footer p,
+footer small,
+footer a{
+  color:#000000 !important;
+}
