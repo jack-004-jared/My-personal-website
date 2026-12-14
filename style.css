@@ -711,7 +711,7 @@ html.documents-page{
   background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/documents-background.png") !important;
 }
 html.posts-page{
-  background-image:linear-gradient(rgba(7,15,39,.48),rgba(7,15,39,.56)),url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2200&q=85"),url("./images/home-background.jpg") !important;
+  background-image:linear-gradient(rgba(7,15,39,.48),rgba(7,15,39,.56)),url("./images/home-background.jpg") !important;
 }
 html.friends-page{
   background-image:linear-gradient(rgba(8,16,42,.42),rgba(8,16,42,.48)),url("./images/friends-garden.jpg") !important;
