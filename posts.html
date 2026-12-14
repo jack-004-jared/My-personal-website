@@ -8,6 +8,11 @@
 <link rel="stylesheet" href="style.css?v=posts-photo-fix-2">
 <link rel="preload" as="image" href="./images/posts-profile.webp" fetchpriority="high">
 <link rel="preload" as="image" href="images/home-background.jpg">
+<style>
+  /* Reveal the Posts hero text and portrait together after the portrait is ready. */
+  .posts-page .page-hero{opacity:0;visibility:hidden;transition:opacity .18s ease;}
+  .posts-page.posts-hero-ready .page-hero{opacity:1;visibility:visible;}
+</style>
 </head><body class="posts-page">
 <div class="topbar"><strong>JARED MADYERA ELIUD</strong><span>My Life · My Journey</span></div>
 <header class="site-header"><a class="brand" href="index.html">JME<span>.</span></a><nav><a href="index.html">Home</a><a href="profile.html">Profile</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="documents.html">Documents</a><a href="posts.html" aria-current="page">Posts</a><a href="friends.html">Friends & Family</a><a href="education.html">Education</a><a href="hometown.html">Hometown</a><a href="contact.html">Contact</a></nav></header>
@@ -25,7 +30,24 @@
 <script src="posts.js"></script>
 </main>
 <footer><h2>Jared Madyera Eliud</h2><p>My Life. My Dreams. My Future.</p><small>© <span id="year"></span> Jared Madyera Eliud</small></footer>
-<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+(async function(){
+  const hero = document.querySelector(".posts-page .page-hero");
+  const photo = document.querySelector(".posts-page .posts-profile-photo");
+  if (!hero || !photo) return;
+  try {
+    if (!photo.complete) await new Promise((resolve, reject) => {
+      photo.addEventListener("load", resolve, {once:true});
+      photo.addEventListener("error", reject, {once:true});
+    });
+    if (photo.decode) await photo.decode();
+  } catch (_) {
+    // Still show the page if the browser cannot decode the photo.
+  }
+  document.body.classList.add("posts-hero-ready");
+})();
+</script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
