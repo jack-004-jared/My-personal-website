@@ -1,4 +1,6 @@
-const CACHE_NAME = "jme-site-images-v1";
+/* Cache the site's local backgrounds and photos before activating the new worker. */
+const CACHE_NAME = "jme-site-images-v2";
+
 const IMAGE_FILES = [
   "./images/home-background.jpg",
   "./images/profile-background.jpg",
@@ -20,9 +22,11 @@ const IMAGE_FILES = [
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await Promise.all(IMAGE_FILES.map(file =>
-      cache.add(file).catch(() => null)
-    ));
+
+    // Do not silently activate with missing images: wait until every local
+    // background and page photo has been downloaded into the cache.
+    await cache.addAll(IMAGE_FILES);
+
     await self.skipWaiting();
   })());
 });
@@ -30,9 +34,11 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys
-      .filter(key => key.startsWith("jme-site-images-") && key !== CACHE_NAME)
-      .map(key => caches.delete(key)));
+    await Promise.all(
+      keys
+        .filter(key => key.startsWith("jme-site-images-") && key !== CACHE_NAME)
+        .map(key => caches.delete(key))
+    );
     await self.clients.claim();
   })());
 });
@@ -40,15 +46,27 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
-  if (request.method !== "GET" || url.origin !== self.location.origin ||
-      !["png","jpg","jpeg","webp","gif","svg"].includes(url.pathname.split(".").pop().toLowerCase())) return;
+  const imageExtensions = ["png", "jpg", "jpeg", "webp", "gif", "svg"];
+
+  if (
+    request.method !== "GET" ||
+    url.origin !== self.location.origin ||
+    !imageExtensions.includes(url.pathname.split(".").pop().toLowerCase())
+  ) {
+    return;
+  }
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(request, { ignoreSearch: true });
+
+    // Serve saved images immediately; only fetch if an image is not cached yet.
     if (cached) return cached;
+
     const response = await fetch(request);
-    if (response.ok) await cache.put(request, response.clone());
+    if (response.ok) {
+      await cache.put(request, response.clone());
+    }
     return response;
   })());
 });
