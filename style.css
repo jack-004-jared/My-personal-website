@@ -423,3 +423,24 @@ body.home-page{
 @media(max-width:700px){
   body.home-page{background-attachment:scroll;}
 }
+
+
+/* Ensure the uploaded Home background photo is visible */
+html.home-page, body.home-page{
+  min-height:100%;
+}
+body.home-page{
+  background-image:
+    linear-gradient(rgba(8,16,42,.48),rgba(8,16,42,.48)),
+    url("./images/home-background.jpg") !important;
+  background-position:center center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  background-attachment:fixed !important;
+}
+body.home-page main{
+  background:transparent;
+}
+@media(max-width:700px){
+  body.home-page{background-attachment:scroll !important;}
+}
