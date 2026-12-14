@@ -444,3 +444,29 @@ body.home-page main{
 @media(max-width:700px){
   body.home-page{background-attachment:scroll !important;}
 }
+
+
+/* Strong, visible Home page photo background */
+body.home-page{
+  position:relative;
+  isolation:isolate;
+  background:transparent !important;
+}
+body.home-page::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    linear-gradient(rgba(8,16,42,.22),rgba(8,16,42,.22)),
+    url("./images/home-background.jpg") center center / cover no-repeat;
+}
+body.home-page .hero,
+body.home-page .panel,
+body.home-page .explore-section{
+  position:relative;
+}
+@media(max-width:700px){
+  body.home-page::before{position:absolute;min-height:100vh;}
+}
