@@ -618,7 +618,7 @@ body.documents-page{
 body.documents-page{
   position:relative;
   isolation:isolate;
-  background:#111936 !important;
+  background:transparent !important;
 }
 body.documents-page::before{
   content:"";
