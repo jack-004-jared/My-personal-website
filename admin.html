@@ -200,11 +200,24 @@ input:focus,textarea:focus{border-color:var(--cyan)}
 
 <section id="photos" class="page">
  <div class="section">
-  <h2>Photo Manager</h2>
+  <h2>Posts Page Profile Photo</h2>
+  <p>Choose the portrait that appears at the top of your Posts page.</p>
+  <label>Select a new profile photo</label>
+  <input type="file" id="postsProfilePhotoFile" accept="image/*">
+  <div id="postsProfilePhotoPreview"></div>
+  <div class="actions">
+   <button class="primary" onclick="savePostsProfilePhoto()">Save profile photo to draft</button>
+   <button class="secondary" onclick="clearPostsProfilePhoto()">Use original photo</button>
+  </div>
+  <p class="status" id="postsProfilePhotoStatus">Load website data before editing. After saving, download content.json and commit it to GitHub.</p>
+  <div class="notice">The selected photo is compressed and stored in content.json. This dashboard does not publish directly to GitHub. After saving, go to Data & Publishing and download content.json, then replace the file in your GitHub repository.</div>
+ </div>
+ <div class="section">
+  <h2>Other Photos</h2>
   <label>Select multiple photos</label>
   <input type="file" id="photoFiles" accept="image/*" multiple>
   <div id="photoPreview"></div>
-  <div class="notice">Upload the selected images to your repository's images folder using GitHub. Then use their paths, such as images/photo1.jpg, in your website content.</div>
+  <div class="notice">For other website photos, upload the images to your repository's images folder using GitHub and use their paths in your website content.</div>
  </div>
 </section>
 
@@ -406,6 +419,7 @@ function fillProfile(){
   if(el)el.value=content[k]??"";
  });
  document.getElementById("profile_photo").value=content.profile_photo||"";
+ fillPostsProfilePhotoPreview();
  document.getElementById("bgColor").value=content.appearance?.background||"#0b1020";
  document.getElementById("accentColor").value=content.appearance?.accent||"#8b5cf6";
  document.getElementById("bgImage").value=content.appearance?.image||"";
@@ -415,6 +429,37 @@ function fillProfile(){
  document.getElementById("contactOther").value=content.contact?.other||"";
  document.getElementById("townTitle").value=content.hometown?.title||"";
  document.getElementById("townDescription").value=content.hometown?.description||"";
+}
+
+function fillPostsProfilePhotoPreview(){
+ const box=document.getElementById("postsProfilePhotoPreview");
+ if(!box)return;
+ box.innerHTML="";
+ const src=content.posts_page_profile_photo||"images/posts-profile.webp";
+ const img=document.createElement("img");
+ img.src=src;img.className="preview";img.alt="Posts page profile photo preview";
+ box.appendChild(img);
+}
+
+async function savePostsProfilePhoto(){
+ const file=document.getElementById("postsProfilePhotoFile").files[0];
+ const status=document.getElementById("postsProfilePhotoStatus");
+ if(!file){status.textContent="Choose a photo first.";return}
+ try{
+  const data=await compressPhoto(file);
+  content.posts_page_profile_photo=data;
+  syncEditors();
+  fillPostsProfilePhotoPreview();
+  status.textContent="Profile photo saved to your content.json draft. Download content.json to publish it.";
+ }catch(e){status.textContent="Could not save photo: "+e.message}
+}
+
+function clearPostsProfilePhoto(){
+ delete content.posts_page_profile_photo;
+ document.getElementById("postsProfilePhotoFile").value="";
+ syncEditors();
+ fillPostsProfilePhotoPreview();
+ document.getElementById("postsProfilePhotoStatus").textContent="Original Posts page photo selected. Download content.json to publish this change.";
 }
 
 function saveProfile(){
