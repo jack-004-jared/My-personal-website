@@ -182,7 +182,12 @@ input:focus,textarea:focus{border-color:var(--cyan)}
   <h2>Create a post</h2>
   <label>Post title</label><input id="postTitle">
   <label>Post content</label><textarea id="postBody"></textarea>
-  <label>Image path or URL</label><input id="postImage" placeholder="images/post.jpg">
+  <label>Choose a photo from your computer</label>
+  <input type="file" id="postPhoto" accept="image/*">
+  <div id="postPhotoPreview"></div>
+  <label>Or enter an existing image path / URL</label>
+  <input id="postImage" placeholder="images/post.jpg">
+  <p class="status">A selected photo is resized and stored inside posts.json. After adding the post, download posts.json and commit it to GitHub. This does not upload the photo file separately.</p>
   <div class="actions"><button class="primary" onclick="addPost()">Add post</button></div>
  </div>
  <div class="section">
@@ -377,17 +382,45 @@ function resetAppearance(){
  saveAppearance();
 }
 
-function addPost(){
+async function addPost(){
  const title=document.getElementById("postTitle").value.trim();
  const body=document.getElementById("postBody").value.trim();
- const img=document.getElementById("postImage").value.trim();
+ let img=document.getElementById("postImage").value.trim();
+ const photo=document.getElementById("postPhoto").files[0];
  if(!title||!body){alert("Enter a post title and content.");return}
- posts.unshift({id:Date.now(),title,body,image:img});
- document.getElementById("postTitle").value="";
- document.getElementById("postBody").value="";
- document.getElementById("postImage").value="";
- renderPosts();syncEditors();
- message("Post added to your draft.");
+ try{
+  if(photo) img=await compressPhoto(photo);
+  posts.unshift({id:Date.now(),title,body,image:img});
+  document.getElementById("postTitle").value="";
+  document.getElementById("postBody").value="";
+  document.getElementById("postImage").value="";
+  document.getElementById("postPhoto").value="";
+  document.getElementById("postPhotoPreview").innerHTML="";
+  renderPosts();syncEditors();
+  message(photo ? "Post and compressed photo added to your draft. Download posts.json to publish." : "Post added to your draft.");
+ }catch(e){alert("Could not read this photo: "+e.message)}
+}
+
+function compressPhoto(file){
+ return new Promise((resolve,reject)=>{
+  if(!file.type.startsWith("image/")){reject(new Error("Please choose an image file."));return}
+  const reader=new FileReader();
+  reader.onerror=()=>reject(new Error("The file could not be read."));
+  reader.onload=()=>{
+   const image=new Image();
+   image.onerror=()=>reject(new Error("This image could not be opened."));
+   image.onload=()=>{
+    const max=1200,scale=Math.min(1,max/Math.max(image.width,image.height));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.round(image.width*scale);
+    canvas.height=Math.round(image.height*scale);
+    canvas.getContext("2d").drawImage(image,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL("image/jpeg",0.78));
+   };
+   image.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+ });
 }
 
 function postTitle(p){return p.title||p.name||"Untitled post"}
@@ -516,6 +549,19 @@ function escapeHTML(value){
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
+
+document.getElementById("postPhoto").addEventListener("change",function(){
+ const box=document.getElementById("postPhotoPreview");
+ box.innerHTML="";
+ const file=this.files[0];
+ if(!file)return;
+ const url=URL.createObjectURL(file);
+ const img=document.createElement("img");
+ img.src=url;img.className="preview";img.alt="Selected post photo";
+ const caption=document.createElement("p");
+ caption.textContent=file.name;
+ box.append(img,caption);
+});
 
 document.getElementById("photoFiles").addEventListener("change",function(){
  const box=document.getElementById("photoPreview");
