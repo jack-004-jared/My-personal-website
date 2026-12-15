@@ -36,27 +36,25 @@ document.getElementById("year").textContent = new Date().getFullYear();
   const hero = document.querySelector(".posts-page .page-hero");
   const photo = document.querySelector(".posts-page .posts-profile-photo");
   if (!hero || !photo) return;
+
+  const originalPhoto = photo.getAttribute("src");
   try {
-    const response = await fetch("./content.json?v=" + Date.now());
-    if (response.ok) {
-      const siteContent = await response.json();
-      if (siteContent.posts_page_profile_photo) {
-        photo.src = siteContent.posts_page_profile_photo;
-      }
+    const response = await fetch("./content.json?v=" + Date.now(), {cache:"no-store"});
+    if (!response.ok) throw new Error("Could not load website content.");
+    const siteContent = await response.json();
+    const customPhoto = siteContent.posts_page_profile_photo;
+
+    if (typeof customPhoto === "string" && customPhoto.startsWith("data:image/")) {
+      photo.src = customPhoto;
+      await photo.decode();
     }
-  } catch (_) {
-    // Keep the original portrait if custom website data cannot be loaded.
+  } catch (error) {
+    console.warn("Custom Posts profile photo could not be displayed; using the original photo.", error);
+    photo.src = originalPhoto;
+    try { await photo.decode(); } catch (_) {}
+  } finally {
+    document.body.classList.add("posts-hero-ready");
   }
-  try {
-    if (!photo.complete) await new Promise((resolve, reject) => {
-      photo.addEventListener("load", resolve, {once:true});
-      photo.addEventListener("error", reject, {once:true});
-    });
-    if (photo.decode) await photo.decode();
-  } catch (_) {
-    // Still show the page if the browser cannot decode the photo.
-  }
-  document.body.classList.add("posts-hero-ready");
 })();
 </script>
 <script>
