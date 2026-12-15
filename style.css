@@ -1059,3 +1059,17 @@ body.posts-page main {
   object-fit: contain !important;
   object-position: center center !important;
 }
+
+
+/* Let each complete post graphic fill the available card width naturally. */
+.posts-page #posts-list .post-card img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  background: transparent !important;
+  margin: 14px auto 0 !important;
+}
