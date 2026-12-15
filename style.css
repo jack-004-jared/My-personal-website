@@ -995,3 +995,21 @@ body.contact-page {
   border-radius: 12px !important;
   margin: 12px auto 0 !important;
 }
+
+
+/* Fit every post image neatly inside its post card background. */
+.posts-page .post-card {
+  overflow: hidden !important;
+}
+.posts-page .post-card img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 420px !important;
+  height: auto !important;
+  max-height: 236px !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  margin: 12px auto 0 !important;
+  border-radius: 10px !important;
+}
