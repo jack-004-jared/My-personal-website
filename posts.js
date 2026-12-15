@@ -1,65 +1,49 @@
-fetch("./posts.json")
-  .then(response => {
-    if (!response.ok) {
-      throw new Error("Could not load posts");
-    }
-    return response.json();
-  })
-  .then(posts => {
-    const list = document.getElementById("posts-list");
+const postsList = document.getElementById("posts-list");
 
-    if (!list) return;
+if (postsList) {
+  fetch("./posts.json?v=" + Date.now(), { cache: "no-store" })
+    .then(response => {
+      if (!response.ok) throw new Error("Posts file returned HTTP " + response.status);
+      return response.json();
+    })
+    .then(posts => {
+      postsList.innerHTML = "";
 
-    list.innerHTML = "";
-
-    if (!Array.isArray(posts) || posts.length === 0) {
-      list.innerHTML =
-        "<p class='muted'>No posts have been published yet.</p>";
-      return;
-    }
-
-    posts.slice().reverse().forEach(post => {
-      const article = document.createElement("article");
-      article.className = "post-card";
-
-      const title = document.createElement("h3");
-      title.textContent = post.title || "Update";
-
-      const date = document.createElement("small");
-      date.textContent = post.date || "";
-
-      const body = document.createElement("p");
-      body.textContent = post.text || post.body || post.content || "";
-
-      article.append(title, date, body);
-
-      if (post.image) {
-        const image = document.createElement("img");
-
-        image.src = post.image;
-        image.alt = post.title || "Post image";
-        image.loading = "lazy";
-        image.style.cssText =
-          "display:block;width:100%;height:auto;max-height:520px;max-width:100%;object-fit:contain;object-position:center;background:#eef1f8;border-radius:12px;margin-top:12px";
-
-        image.onerror = () => {
-          image.alt = "Post image could not be loaded";
-        };
-
-        article.append(image);
+      if (!Array.isArray(posts) || posts.length === 0) {
+        postsList.innerHTML = "<p class='muted'>No posts have been published yet.</p>";
+        return;
       }
 
-      list.append(article);
+      posts.slice().reverse().forEach(post => {
+        const article = document.createElement("article");
+        article.className = "post-card";
+
+        const title = document.createElement("h3");
+        title.textContent = post.title || "Update";
+
+        const date = document.createElement("small");
+        date.textContent = post.date || "";
+
+        const body = document.createElement("p");
+        body.textContent = post.text || post.body || post.content || "";
+
+        article.append(title, date, body);
+
+        if (post.image) {
+          const image = document.createElement("img");
+          image.src = post.image;
+          image.alt = post.title || "Post image";
+          image.loading = "lazy";
+          image.style.cssText = "display:block;width:100%;height:auto;max-height:520px;max-width:100%;object-fit:contain;object-position:center;background:#eef1f8;border-radius:12px;margin-top:12px";
+          image.onerror = () => { image.alt = "Post image could not be loaded"; };
+          article.append(image);
+        }
+
+        postsList.append(article);
+      });
+    })
+    .catch(error => {
+      console.error("Posts loading error:", error);
+      postsList.innerHTML = "<p class='muted'>Posts could not load. Please refresh the page and try again.</p>";
     });
-  })
-  .catch(error => {
-    console.error("Posts loading error:", error);
-
-    const list = document.getElementById("posts-list");
-
-    if (list) {
-      list.innerHTML =
-        "<p class='muted'>Posts could not load. Please try again later.</p>";
-    }
-  });
-
+}
