@@ -1013,3 +1013,10 @@ body.contact-page {
   margin: 12px auto 0 !important;
   border-radius: 10px !important;
 }
+
+
+/* Final post image size: half the previous dimensions. */
+.posts-page .post-card img {
+  max-width: 210px !important;
+  max-height: 118px !important;
+}
