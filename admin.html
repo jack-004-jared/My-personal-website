@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jared | Admin Dashboard</title>
+<style>
+:root {
+  --bg:#0b1020;
+  --panel:#151d35;
+  --panel2:#1c2745;
+  --text:#f5f6ff;
+  --muted:#a8b2d1;
+  --purple:#8b5cf6;
+  --pink:#ec4899;
+  --cyan:#22d3ee;
+  --border:#303b5d;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:"DM Sans",Arial,sans-serif;
+}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+ width:245px;background:#10172b;padding:25px 16px;
+ border-right:1px solid var(--border);position:fixed;
+ height:100vh;overflow-y:auto;
+}
+.logo{font-size:21px;font-weight:800;margin-bottom:8px}
+.logo span{color:var(--cyan)}
+.small{color:var(--muted);font-size:12px;margin-bottom:28px}
+.nav button{
+ display:block;width:100%;text-align:left;padding:12px;
+ margin:5px 0;background:transparent;border:0;
+ color:var(--muted);border-radius:10px;cursor:pointer;
+ font-size:14px;
+}
+.nav button:hover,.nav button.active{
+ background:linear-gradient(90deg,#713eea,#a33cae);
+ color:white;
+}
+.main{margin-left:245px;padding:30px;width:calc(100% - 245px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+h1{font-size:27px;margin:0}
+p{color:var(--muted)}
+button,.btn{
+ border:0;border-radius:9px;padding:11px 15px;
+ cursor:pointer;font-weight:700;
+}
+.primary{background:linear-gradient(90deg,var(--purple),var(--pink));color:white}
+.secondary{background:var(--panel2);color:white;border:1px solid var(--border)}
+.danger{background:#8b263d;color:white}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:25px 0}
+.card,.section{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:20px;
+}
+.card strong{display:block;font-size:26px;margin-top:10px}
+.card span{color:var(--muted);font-size:13px}
+.section{margin-top:18px}
+.section h2{margin-top:0;font-size:19px}
+.page{display:none}
+.page.active{display:block}
+label{display:block;font-size:13px;color:var(--muted);margin:15px 0 7px}
+input,textarea,select{
+ width:100%;padding:12px;background:#0d152b;
+ border:1px solid var(--border);border-radius:9px;
+ color:white;font:inherit;outline:none;
+}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--cyan)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.post{
+ background:var(--panel2);padding:15px;border-radius:10px;
+ margin:12px 0;border:1px solid var(--border);
+}
+.post h3{margin:0 0 8px}
+.preview{
+ width:100%;max-height:200px;object-fit:cover;
+ border-radius:10px;margin-top:10px;
+}
+.status{color:var(--cyan);font-size:13px;margin-top:12px}
+.notice{
+ background:#202b49;border-left:4px solid var(--cyan);
+ padding:13px;border-radius:8px;color:var(--muted);
+ line-height:1.6;font-size:13px;
+}
+@media(max-width:750px){
+ .layout{display:block}
+ .sidebar{position:relative;width:100%;height:auto}
+ .nav{display:grid;grid-template-columns:repeat(2,1fr)}
+ .main{margin:0;width:100%;padding:17px}
+ .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="logo">JARED<span>.</span> ADMIN</div>
+ <div class="small">PERSONAL WEBSITE MANAGEMENT</div>
+ <div class="nav">
+  <button class="active" onclick="showPage('dashboard',this)">▦ Dashboard</button>
+  <button onclick="showPage('profile',this)">👤 Profile</button>
+  <button onclick="showPage('appearance',this)">🎨 Appearance</button>
+  <button onclick="showPage('posts',this)">✍ Posts</button>
+  <button onclick="showPage('photos',this)">▧ Photos</button>
+  <button onclick="showPage('documents',this)">📁 Documents</button>
+  <button onclick="showPage('education',this)">🎓 Education</button>
+  <button onclick="showPage('skills',this)">⭐ Skills</button>
+  <button onclick="showPage('friends',this)">👥 Friends & Family</button>
+  <button onclick="showPage('hometown',this)">📍 Hometown</button>
+  <button onclick="showPage('contact',this)">✉ Contact</button>
+  <button onclick="showPage('data',this)">⚙ Data & Publishing</button>
+ </div>
+</aside>
+
+<main class="main">
+<header>
+ <div>
+  <h1 id="heading">Dashboard Overview</h1>
+  <p>Welcome to your personal website control centre.</p>
+ </div>
+ <a href="index.html" target="_blank" class="btn secondary">View Website ↗</a>
+</header>
+
+<section id="dashboard" class="page active">
+ <div class="cards">
+  <div class="card"><span>Website owner</span><strong>Jared</strong></div>
+  <div class="card"><span>Posts</span><strong id="postCount">0</strong></div>
+  <div class="card"><span>Profile status</span><strong>Ready</strong></div>
+  <div class="card"><span>Data status</span><strong id="dataStatus">Not loaded</strong></div>
+ </div>
+ <div class="section">
+  <h2>Quick actions</h2>
+  <div class="actions">
+   <button class="primary" onclick="showPage('profile')">Edit profile</button>
+   <button class="secondary" onclick="showPage('posts')">Manage posts</button>
+   <button class="secondary" onclick="showPage('appearance')">Change theme</button>
+   <button class="secondary" onclick="showPage('data')">Save website data</button>
+  </div>
+ </div>
+ <div class="section">
+  <h2>How it works</h2>
+  <div class="notice">
+   Load your existing content.json and posts.json first.
+   Make changes in this dashboard, then download the updated files.
+   Upload the downloaded files to your GitHub repository to publish them.
+  </div>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <div class="section">
+  <h2>Profile Manager</h2>
+  <label>Full name</label><input id="profile_name" placeholder="Jared Madyera Eliud">
+  <label>About / Biography</label><textarea id="about"></textarea>
+  <label>Profile photo path or URL</label><input id="profile_photo" placeholder="images/profile.jpg">
+  <label>Email address</label><input id="email" type="email">
+  <div class="actions"><button class="primary" onclick="saveProfile()">Save profile draft</button></div>
+ </div>
+</section>
+
+<section id="appearance" class="page">
+ <div class="section">
+  <h2>Appearance Manager</h2>
+  <label>Background colour</label><input id="bgColor" type="color" value="#0b1020">
+  <label>Accent colour</label><input id="accentColor" type="color" value="#8b5cf6">
+  <label>Background image URL or path</label><input id="bgImage" placeholder="images/background.jpg">
+  <div class="actions">
+   <button class="primary" onclick="saveAppearance()">Save appearance settings</button>
+   <button class="secondary" onclick="resetAppearance()">Reset preview</button>
+  </div>
+  <p class="status">These settings are saved in your content data. Your website CSS must read them before they affect the live pages.</p>
+ </div>
+</section>
+
+<section id="posts" class="page">
+ <div class="section">
+  <h2>Create a post</h2>
+  <label>Post title</label><input id="postTitle">
+  <label>Post content</label><textarea id="postBody"></textarea>
+  <label>Image path or URL</label><input id="postImage" placeholder="images/post.jpg">
+  <div class="actions"><button class="primary" onclick="addPost()">Add post</button></div>
+ </div>
+ <div class="section">
+  <h2>Existing posts</h2>
+  <div id="postsList"></div>
+ </div>
+</section>
+
+<section id="photos" class="page">
+ <div class="section">
+  <h2>Photo Manager</h2>
+  <label>Select multiple photos</label>
+  <input type="file" id="photoFiles" accept="image/*" multiple>
+  <div id="photoPreview"></div>
+  <div class="notice">Upload the selected images to your repository's images folder using GitHub. Then use their paths, such as images/photo1.jpg, in your website content.</div>
+ </div>
+</section>
+
+<section id="documents" class="page">
+ <div class="section">
+  <h2>Documents Manager</h2>
+  <label>Document title</label><input id="docTitle">
+  <label>Document file path</label><input id="docPath" placeholder="documents/certificate.pdf">
+  <div class="actions"><button class="primary" onclick="addItem('documents','docTitle','docPath')">Add document</button></div>
+  <div id="documentsList"></div>
+ </div>
+</section>
+
+<section id="education" class="page">
+ <div class="section">
+  <h2>Education Manager</h2>
+  <label>Institution</label><input id="eduTitle">
+  <label>Qualification / Description</label><input id="eduDescription">
+  <div class="actions"><button class="primary" onclick="addItem('education','eduTitle','eduDescription')">Add education</button></div>
+  <div id="educationList"></div>
+ </div>
+</section>
+
+<section id="skills" class="page">
+ <div class="section">
+  <h2>Skills Manager</h2>
+  <label>Skill name</label><input id="skillTitle">
+  <label>Skill description</label><input id="skillDescription">
+  <div class="actions"><button class="primary" onclick="addItem('skills','skillTitle','skillDescription')">Add skill</button></div>
+  <div id="skillsList"></div>
+ </div>
+</section>
+
+<section id="friends" class="page">
+ <div class="section">
+  <h2>Friends & Family Manager</h2>
+  <label>Name</label><input id="friendTitle">
+  <label>Description</label><input id="friendDescription">
+  <div class="actions"><button class="primary" onclick="addItem('friends_family','friendTitle','friendDescription')">Add entry</button></div>
+  <div id="friends_familyList"></div>
+ </div>
+</section>
+
+<section id="hometown" class="page">
+ <div class="section">
+  <h2>Hometown Manager</h2>
+  <label>Hometown</label><input id="townTitle">
+  <label>Description</label><textarea id="townDescription"></textarea>
+  <div class="actions"><button class="primary" onclick="saveText('hometown','townTitle','townDescription')">Save hometown</button></div>
+ </div>
+</section>
+
+<section id="contact" class="page">
+ <div class="section">
+  <h2>Contact Manager</h2>
+  <label>Email</label><input id="contactEmail" type="email">
+  <label>Phone (optional)</label><input id="contactPhone">
+  <label>Location</label><input id="contactLocation">
+  <label>Other contact information</label><textarea id="contactOther"></textarea>
+  <div class="actions"><button class="primary" onclick="saveContact()">Save contact</button></div>
+ </div>
+</section>
+
+<section id="data" class="page">
+ <div class="section">
+  <h2>Website Data & Publishing</h2>
+  <p>Load the original files from your website before editing.</p>
+  <div class="actions">
+   <button class="primary" onclick="loadFiles()">Load website JSON files</button>
+   <button class="secondary" onclick="downloadJSON('content.json',content)">Download content.json</button>
+   <button class="secondary" onclick="downloadJSON('posts.json',posts)">Download posts.json</button>
+  </div>
+  <label>Content JSON</label><textarea id="contentEditor" spellcheck="false"></textarea>
+  <label>Posts JSON</label><textarea id="postsEditor" spellcheck="false"></textarea>
+  <div class="actions">
+   <button class="primary" onclick="applyJSON()">Apply JSON edits</button>
+   <button class="secondary" onclick="saveLocal()">Save local draft</button>
+  </div>
+  <p class="status" id="message"></p>
+  <div class="notice">
+   Publishing: download the JSON files, then upload them to the same repository paths on GitHub. Do not put GitHub passwords or access tokens in this page.
+  </div>
+ </div>
+</section>
+</main>
+</div>
+
+<script>
+const CONTENT_URL="content.json";
+const POSTS_URL="posts.json";
+
+let content={};
+let posts=[];
+let extra={
+ documents:[],education:[],skills:[],friends_family:[],
+ hometown:{title:"",description:""},appearance:{}
+};
+
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ document.getElementById("heading").textContent=
+ id==="dashboard"?"Dashboard Overview":id[0].toUpperCase()+id.slice(1)+" Manager";
+}
+
+function getPostsArray(data){
+ if(Array.isArray(data))return data;
+ if(data && Array.isArray(data.posts))return data.posts;
+ return [];
+}
+
+async function loadFiles(){
+ try{
+  const [c,p]=await Promise.all([
+   fetch(CONTENT_URL+"?v="+Date.now()),
+   fetch(POSTS_URL+"?v="+Date.now())
+  ]);
+  if(!c.ok||!p.ok)throw new Error("Could not load one or both JSON files.");
+  content=await c.json();
+  const rawPosts=await p.json();
+  posts=getPostsArray(rawPosts);
+  document.getElementById("contentEditor").value=JSON.stringify(content,null,2);
+  document.getElementById("postsEditor").value=JSON.stringify(rawPosts,null,2);
+  fillProfile();
+  renderPosts();
+  renderExtras();
+  document.getElementById("dataStatus").textContent="Loaded";
+  document.getElementById("message").textContent="Website data loaded successfully.";
+ }catch(e){
+  document.getElementById("message").textContent=
+   "Loading failed. Open this dashboard through your GitHub Pages website, then try again. "+e.message;
+ }
+}
+
+function fillProfile(){
+ ["profile_name","about","email"].forEach(k=>{
+  const el=document.getElementById(k);
+  if(el)el.value=content[k]??"";
+ });
+ document.getElementById("profile_photo").value=content.profile_photo||"";
+ document.getElementById("bgColor").value=content.appearance?.background||"#0b1020";
+ document.getElementById("accentColor").value=content.appearance?.accent||"#8b5cf6";
+ document.getElementById("bgImage").value=content.appearance?.image||"";
+ document.getElementById("contactEmail").value=content.contact?.email||content.email||"";
+ document.getElementById("contactPhone").value=content.contact?.phone||"";
+ document.getElementById("contactLocation").value=content.contact?.location||"";
+ document.getElementById("contactOther").value=content.contact?.other||"";
+ document.getElementById("townTitle").value=content.hometown?.title||"";
+ document.getElementById("townDescription").value=content.hometown?.description||"";
+}
+
+function saveProfile(){
+ ["profile_name","about","email"].forEach(k=>content[k]=document.getElementById(k).value);
+ content.profile_photo=document.getElementById("profile_photo").value;
+ syncEditors();
+ message("Profile changes saved in the dashboard draft.");
+}
+
+function saveAppearance(){
+ content.appearance={
+  background:document.getElementById("bgColor").value,
+  accent:document.getElementById("accentColor").value,
+  image:document.getElementById("bgImage").value
+ };
+ document.documentElement.style.setProperty("--bg",content.appearance.background);
+ document.documentElement.style.setProperty("--purple",content.appearance.accent);
+ syncEditors();
+ message("Appearance settings saved in your draft.");
+}
+
+function resetAppearance(){
+ document.getElementById("bgColor").value="#0b1020";
+ document.getElementById("accentColor").value="#8b5cf6";
+ document.getElementById("bgImage").value="";
+ saveAppearance();
+}
+
+function addPost(){
+ const title=document.getElementById("postTitle").value.trim();
+ const body=document.getElementById("postBody").value.trim();
+ const img=document.getElementById("postImage").value.trim();
+ if(!title||!body){alert("Enter a post title and content.");return}
+ posts.unshift({id:Date.now(),title,body,image:img});
+ document.getElementById("postTitle").value="";
+ document.getElementById("postBody").value="";
+ document.getElementById("postImage").value="";
+ renderPosts();syncEditors();
+ message("Post added to your draft.");
+}
+
+function postTitle(p){return p.title||p.name||"Untitled post"}
+function postBody(p){return p.body||p.content||p.description||""}
+
+function renderPosts(){
+ document.getElementById("postCount").textContent=posts.length;
+ document.getElementById("postsList").innerHTML=posts.map((p,i)=>`
+  <div class="post">
+   <h3>${escapeHTML(postTitle(p))}</h3>
+   <p>${escapeHTML(postBody(p).slice(0,180))}</p>
+   <div class="actions">
+    <button class="secondary" onclick="editPost(${i})">Edit</button>
+    <button class="danger" onclick="deletePost(${i})">Delete</button>
+   </div>
+  </div>`).join("")||"<p>No posts loaded yet.</p>";
+}
+
+function editPost(i){
+ const p=posts[i];
+ const title=prompt("Post title:",postTitle(p));
+ if(title===null)return;
+ const body=prompt("Post content:",postBody(p));
+ if(body===null)return;
+ if("title" in p || !("name" in p))p.title=title;else p.name=title;
+ if("body" in p || !("content" in p))p.body=body;else p.content=body;
+ renderPosts();syncEditors();message("Post updated.");
+}
+
+function deletePost(i){
+ if(!confirm("Delete this post from your draft?"))return;
+ posts.splice(i,1);renderPosts();syncEditors();message("Post deleted from draft.");
+}
+
+function addItem(group,titleId,descId){
+ const title=document.getElementById(titleId).value.trim();
+ const description=document.getElementById(descId).value.trim();
+ if(!title){alert("Enter a name or title.");return}
+ if(!Array.isArray(extra[group]))extra[group]=[];
+ extra[group].push({title,description});
+ document.getElementById(titleId).value="";
+ document.getElementById(descId).value="";
+ renderExtras();syncEditors();message("Entry added to draft.");
+}
+
+function renderExtras(){
+ ["documents","education","skills","friends_family"].forEach(group=>{
+  const target=document.getElementById(group+"List");
+  if(!target)return;
+  target.innerHTML=(extra[group]||[]).map((item,i)=>`
+   <div class="post">
+    <strong>${escapeHTML(item.title||"")}</strong>
+    <p>${escapeHTML(item.description||"")}</p>
+    <button class="danger" onclick="removeItem('${group}',${i})">Delete</button>
+   </div>`).join("");
+ });
+}
+
+function removeItem(group,i){
+ extra[group].splice(i,1);renderExtras();syncEditors();
+}
+
+function saveText(key,titleId,descId){
+ content[key]={
+  title:document.getElementById(titleId).value,
+  description:document.getElementById(descId).value
+ };
+ syncEditors();message("Hometown saved in draft.");
+}
+
+function saveContact(){
+ content.contact={
+  email:document.getElementById("contactEmail").value,
+  phone:document.getElementById("contactPhone").value,
+  location:document.getElementById("contactLocation").value,
+  other:document.getElementById("contactOther").value
+ };
+ syncEditors();message("Contact information saved in draft.");
+}
+
+function syncEditors(){
+ content.documents=extra.documents;
+ content.education=extra.education;
+ content.skills=extra.skills;
+ content.friends_family=extra.friends_family;
+ document.getElementById("contentEditor").value=JSON.stringify(content,null,2);
+ document.getElementById("postsEditor").value=JSON.stringify(posts,null,2);
+}
+
+function applyJSON(){
+ try{
+  content=JSON.parse(document.getElementById("contentEditor").value);
+  const raw=JSON.parse(document.getElementById("postsEditor").value);
+  posts=getPostsArray(raw);
+  extra.documents=content.documents||[];
+  extra.education=content.education||[];
+  extra.skills=content.skills||[];
+  extra.friends_family=content.friends_family||[];
+  fillProfile();renderPosts();renderExtras();
+  message("JSON changes applied.");
+ }catch(e){alert("Invalid JSON. Please check the text and try again.\n"+e.message)}
+}
+
+function downloadJSON(filename,data){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download=filename;a.click();
+ URL.revokeObjectURL(url);
+}
+
+function saveLocal(){
+ try{
+  localStorage.setItem("jaredContentDraft",JSON.stringify(content));
+  localStorage.setItem("jaredPostsDraft",JSON.stringify(posts));
+  message("Draft saved in this browser.");
+ }catch(e){message("Could not save local draft: "+e.message)}
+}
+
+function message(text){
+ document.getElementById("message").textContent=text;
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+document.getElementById("photoFiles").addEventListener("change",function(){
+ const box=document.getElementById("photoPreview");
+ box.innerHTML="";
+ [...this.files].forEach(file=>{
+  const url=URL.createObjectURL(file);
+  const img=document.createElement("img");
+  img.src=url;img.className="preview";img.alt=file.name;
+  const caption=document.createElement("p");
+  caption.textContent=file.name;
+  box.append(img,caption);
+ });
+});
+
+window.addEventListener("load",()=>{
+ try{
+  const c=localStorage.getItem("jaredContentDraft");
+  const p=localStorage.getItem("jaredPostsDraft");
+  if(c&&p){
+   content=JSON.parse(c);posts=JSON.parse(p);
+   extra.documents=content.documents||[];
+   extra.education=content.education||[];
+   extra.skills=content.skills||[];
+   extra.friends_family=content.friends_family||[];
+   fillProfile();renderPosts();renderExtras();
+   document.getElementById("contentEditor").value=JSON.stringify(content,null,2);
+   document.getElementById("postsEditor").value=JSON.stringify(posts,null,2);
+   document.getElementById("dataStatus").textContent="Local draft";
+  }
+ }catch(e){}
+});
+</script>
+</body>
+</htm
