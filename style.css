@@ -909,3 +909,57 @@ footer h2,footer p,footer small,footer a{
   object-position: center !important;
   margin: 12px auto 0 !important;
 }
+
+
+/* SITE-WIDE NO-CROP RULE: show every image at its natural proportions. */
+body img,
+body main img,
+body .hero img,
+body .page-hero img,
+body .panel img,
+body .post-card img {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+
+/* Keep hero images responsive while allowing their full height to show. */
+body .hero > img,
+body .page-hero > img {
+  display: block !important;
+  justify-self: center;
+  align-self: center;
+}
+
+/* Background photographs: show the complete background image, without cover-cropping. */
+body.home-page,
+body.profile-page,
+body.about-page,
+body.skills-page,
+body.documents-page,
+body.posts-page,
+body.friends-page,
+body.education-page,
+body.hometown-page,
+body.contact-page {
+  background-size: contain !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+}
+
+/* Portraits and banners must not be forced into square or fixed-height crops. */
+.profile-page .portrait,
+.posts-page .page-hero > .posts-profile-photo {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  border-radius: 18px !important;
+}
