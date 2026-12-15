@@ -1020,3 +1020,17 @@ body.contact-page {
   max-width: 210px !important;
   max-height: 118px !important;
 }
+
+
+/* Widen post graphics across the post card while preserving the full image. */
+.posts-page .post-card img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 360px !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  margin: 12px auto 0 !important;
+}
