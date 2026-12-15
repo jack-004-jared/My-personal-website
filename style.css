@@ -963,3 +963,19 @@ body.contact-page {
   object-fit: contain !important;
   border-radius: 18px !important;
 }
+
+
+/* All published and future post photos use a consistent landscape frame. */
+.posts-page .post-card img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: #e9edf5 !important;
+  border-radius: 12px !important;
+  margin: 12px auto 0 !important;
+}
