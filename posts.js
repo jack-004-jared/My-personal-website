@@ -34,7 +34,7 @@ if (postsList) {
           image.src = post.image;
           image.alt = post.title || "Post image";
           image.loading = "lazy";
-          image.style.cssText = "display:block;width:100%;height:auto;max-height:520px;max-width:100%;object-fit:contain;object-position:center;background:#eef1f8;border-radius:12px;margin-top:12px";
+          image.style.cssText = "display:block;width:auto;height:auto;max-width:100%;max-height:none;object-fit:contain;object-position:center;background:#eef1f8;border-radius:12px;margin:12px auto 0";
           image.onerror = () => { image.alt = "Post image could not be loaded"; };
           article.append(image);
         }
