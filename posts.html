@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=posts-photo-fix-3">
-<link rel="preload" as="image" href="./images/posts-profile.webp?v=20261214" fetchpriority="high">
+
 <link rel="preload" as="image" href="images/home-background.jpg">
 <style>
   /* Reveal the Posts hero text and portrait together after the portrait is ready. */
@@ -17,7 +17,7 @@
 <div class="topbar"><strong>JARED MADYERA ELIUD</strong><span>My Life · My Journey</span></div>
 <header class="site-header"><a class="brand" href="index.html">JME<span>.</span></a><nav><a href="index.html">Home</a><a href="profile.html">Profile</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="documents.html">Documents</a><a href="posts.html" aria-current="page">Posts</a><a href="friends.html">Friends & Family</a><a href="education.html">Education</a><a href="hometown.html">Hometown</a><a href="contact.html">Contact</a></nav></header>
 <main>
-<section class="page-hero"><div><p class="eyebrow">THOUGHTS · NEWS · UPDATES</p><h1>My Posts</h1><p>Updates and moments I choose to share along my journey.</p></div><img class="posts-profile-photo" src="./images/posts-profile.webp?v=20261214" alt="Jared taking a photograph" width="640" height="960" loading="eager" fetchpriority="high" decoding="sync"></section>
+<section class="page-hero"><div><p class="eyebrow">THOUGHTS · NEWS · UPDATES</p><h1>My Posts</h1><p>Updates and moments I choose to share along my journey.</p></div><img class="posts-profile-photo" src="./images/posts-profile.webp?v=20261214" alt="Jared profile photo" width="640" height="960" loading="eager" fetchpriority="high" decoding="async"></section>
 <section class="panel" aria-labelledby="christmas-post-title">
   <p class="eyebrow">FESTIVE GREETINGS · 2027</p>
   <h2 id="christmas-post-title">🎄 Merry Christmas &amp; a Blessed New Year 2027</h2>
@@ -36,6 +36,17 @@ document.getElementById("year").textContent = new Date().getFullYear();
   const hero = document.querySelector(".posts-page .page-hero");
   const photo = document.querySelector(".posts-page .posts-profile-photo");
   if (!hero || !photo) return;
+  try {
+    const response = await fetch("./content.json?v=" + Date.now());
+    if (response.ok) {
+      const siteContent = await response.json();
+      if (siteContent.posts_page_profile_photo) {
+        photo.src = siteContent.posts_page_profile_photo;
+      }
+    }
+  } catch (_) {
+    // Keep the original portrait if custom website data cannot be loaded.
+  }
   try {
     if (!photo.complete) await new Promise((resolve, reject) => {
       photo.addEventListener("load", resolve, {once:true});
