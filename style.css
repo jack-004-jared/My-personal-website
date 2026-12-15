@@ -895,3 +895,17 @@ footer h2,footer p,footer small,footer a{
 @media(max-width:700px){
   .posts-page .page-hero > .posts-profile-photo{max-width:100%;height:420px !important;}
 }
+
+
+/* Posts: always show the complete original image without cropping. */
+.posts-page .post-card img {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  margin: 12px auto 0 !important;
+}
