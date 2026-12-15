@@ -2,12 +2,19 @@
   {
     "id": "1796812067200",
     "title": "Welcome to My Personal Website",
-    "body": "Welcome to my personal website!  I'm excited to share my journey, experiences, interests, achievements, and ideas with you. This is a place where you can learn more about me and follow my progress.  Thank you for visiting. Stay connected for more updates!",
+    "body": "Welcome to my personal website! I'm excited to share my journey, experiences, interests, achievements, and ideas with you. Thank you for visiting.",
     "image": "images/ghgh.png"
   },
   {
     "title": "Welcome to my website",
     "date": "8 December 2026",
     "text": "Welcome to my personal website. I will use this space to share updates, ideas and milestones along my journey."
+  },
+  {
+    "id": "safari-rally-2026",
+    "title": "Safari Rally Kenya 2026 🏁",
+    "date": "15 December 2026",
+    "text": "The excitement is here! Experience speed, adventure and incredible motorsport action. Kenya is ready for the Safari Rally!",
+    "image": "images/safari-rally.webp"
   }
 ]
