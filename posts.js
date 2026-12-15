@@ -40,7 +40,7 @@ fetch("./posts.json")
         image.alt = post.title || "Post image";
         image.loading = "lazy";
         image.style.cssText =
-          "display:block;width:100%;max-width:100%;max-height:420px;object-fit:cover;border-radius:12px;margin-top:12px";
+          "display:block;width:100%;height:280px;max-width:100%;object-fit:cover;object-position:center;border-radius:12px;margin-top:12px";
 
         image.onerror = () => {
           image.alt = "Post image could not be loaded";
