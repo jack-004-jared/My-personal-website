@@ -23,6 +23,82 @@
   font-weight:700;
   line-height:1.55;
 }
+
+/* Expanded Profile information inside the blue hero panel */
+.profile-page .profile-details {
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  padding:clamp(22px,3vw,34px);
+  background:rgba(255,255,255,.97);
+  border:1px solid #dce5fb;
+  box-shadow:0 16px 42px #08122f35;
+}
+.profile-page .profile-heading h1 {
+  margin:0 0 8px;
+  color:#172f78;
+  font:700 clamp(1.8rem,3vw,2.5rem)/1.15 "Playfair Display",serif;
+}
+.profile-page .profile-kicker {
+  margin:0 0 5px;
+  color:#3456d1!important;
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.14em;
+}
+.profile-page .profile-intro {
+  margin:0;
+  max-width:760px;
+  color:#34415e!important;
+  font-size:.95rem;
+  line-height:1.65;
+}
+.profile-page .profile-extra-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.profile-page .profile-info-card {
+  padding:15px;
+  border:1px solid #e1e8f5;
+  border-radius:14px;
+  background:linear-gradient(145deg,#f7f9ff,#edf2ff);
+}
+.profile-page .profile-info-card h2 {
+  margin:0 0 6px;
+  color:#203d91;
+  font:700 1.08rem "Playfair Display",serif;
+}
+.profile-page .profile-info-card p {
+  margin:0;
+  color:#34415e!important;
+  font-size:.86rem;
+  line-height:1.55;
+}
+.profile-page .profile-motto {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  padding:14px 16px;
+  border-radius:13px;
+  background:linear-gradient(110deg,#eaf0ff,#f8eff8);
+  border-left:4px solid #3456d1;
+}
+.profile-page .profile-motto span {
+  color:#465574;
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.12em;
+}
+.profile-page .profile-motto strong {
+  color:#172f78;
+  font-size:.98rem;
+}
+@media(max-width:850px) {
+  .profile-page .profile-extra-grid {grid-template-columns:1fr;}
+  .profile-page .profile-details {gap:15px;}
+}
+
 </style>
 <link rel="preload" as="image" href="images/profile-background.jpg">
   <link rel="preload" as="image" href="images/profile-photo.png">
@@ -32,13 +108,39 @@
 <main>
 <section class="page-hero">
  <img class="portrait" src="images/profile-photo.png" alt="Jared's profile photo">
-<section class="panel"><div class="facts">
+<section class="panel profile-details">
+<div class="profile-heading">
+  <p class="profile-kicker">GET TO KNOW ME</p>
+  <h1>My Profile</h1>
+  <p class="profile-intro">I am a student, technology enthusiast and lifelong learner with a strong interest in computer science. This profile introduces my background, the values that guide me and the direction I hope to take in the future.</p>
+</div>
+<div class="facts">
 <div><small>Full name</small><strong>Jared Madyera Eliud</strong></div>
 <div><small>Occupation</small><strong>Student</strong></div>
 <div><small>Career interest</small><strong>Computer Science</strong></div>
 <div><small>University goal</small><strong>Massachusetts Institute of Technology (MIT)</strong></div>
 <div><small>Hometown</small><strong>Garsen Town</strong></div>
-</div></section>
+</div>
+<div class="profile-extra-grid">
+  <article class="profile-info-card">
+    <h2>About Me</h2>
+    <p>I enjoy learning, exploring ideas and discovering how technology can be used to solve everyday problems. I see every new experience as an opportunity to grow in knowledge, confidence and ability.</p>
+  </article>
+  <article class="profile-info-card">
+    <h2>My Interests</h2>
+    <p>My main academic and career interest is computer science. I am interested in developing my digital knowledge, understanding how technology works and building skills that can support useful projects.</p>
+  </article>
+  <article class="profile-info-card">
+    <h2>What Guides Me</h2>
+    <p>Curiosity, discipline, respect and a willingness to keep learning are important to me. I believe steady effort, patience and a positive attitude help turn goals into progress.</p>
+  </article>
+  <article class="profile-info-card">
+    <h2>Looking Ahead</h2>
+    <p>I hope to continue my education, strengthen my skills and work towards studying at MIT. My long-term aim is to use what I learn to make a meaningful contribution through technology.</p>
+  </article>
+</div>
+<div class="profile-motto"><span>MY PERSONAL MOTTO</span><strong>Learn with purpose. Grow with confidence. Build for the future.</strong></div>
+</section>
 </section>
 </main>
 <footer><h2>Jared Madyera Eliud</h2><p>My Life. My Dreams. My Future.</p><small>© <span id="year"></span> Jared Madyera Eliud</small></footer>
