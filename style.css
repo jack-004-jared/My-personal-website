@@ -1481,80 +1481,116 @@ body.posts-page {
 }
 
 
-/* Final website-wide readability and text-contrast enhancement */
-body {
+/* Website-wide readability enhancement, excluding the Profile page */
+body:not(.profile-page) {
   color: #17233f !important;
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-main p, main li, main dd, main dt,
-main .muted, .post-card p, .friends-card p,
-.friends-intro p, .friends-note p,
-.value-card p, .explore-card p {
+body:not(.profile-page) main p,
+body:not(.profile-page) main li,
+body:not(.profile-page) main dd,
+body:not(.profile-page) main dt,
+body:not(.profile-page) main .muted,
+body:not(.profile-page) .post-card p,
+body:not(.profile-page) .friends-card p,
+body:not(.profile-page) .friends-intro p,
+body:not(.profile-page) .friends-note p,
+body:not(.profile-page) .value-card p,
+body:not(.profile-page) .explore-card p {
   color: #263653 !important;
   opacity: 1 !important;
 }
-main p, main li { font-size: 1rem; line-height: 1.65; }
-main h1, main h2, main h3, main h4 {
+body:not(.profile-page) main p,
+body:not(.profile-page) main li { font-size: 1rem; line-height: 1.65; }
+body:not(.profile-page) main h1,
+body:not(.profile-page) main h2,
+body:not(.profile-page) main h3,
+body:not(.profile-page) main h4 {
   color: #172f78;
   text-shadow: none;
 }
-.panel, .post-card, .friends-card, .friends-intro,
-.value-card, .explore-card, .facts div, .timeline article {
-  color: #17233f;
-}
-.panel p, .panel li, .post-card p,
-.timeline article p, .friends-card p {
-  color: #263653 !important;
-}
-.facts small, .post-card small, .muted,
-.contact-links span, .value-card p {
+body:not(.profile-page) .panel,
+body:not(.profile-page) .post-card,
+body:not(.profile-page) .friends-card,
+body:not(.profile-page) .friends-intro,
+body:not(.profile-page) .value-card,
+body:not(.profile-page) .explore-card,
+body:not(.profile-page) .facts div,
+body:not(.profile-page) .timeline article { color: #17233f; }
+body:not(.profile-page) .panel p,
+body:not(.profile-page) .panel li,
+body:not(.profile-page) .post-card p,
+body:not(.profile-page) .timeline article p,
+body:not(.profile-page) .friends-card p { color: #263653 !important; }
+body:not(.profile-page) .facts small,
+body:not(.profile-page) .post-card small,
+body:not(.profile-page) .muted,
+body:not(.profile-page) .contact-links span,
+body:not(.profile-page) .value-card p {
   color: #3c4c69 !important;
   opacity: 1 !important;
 }
-.facts strong, main strong { color: #14264a !important; }
-.tags span { color: #1d347d !important; font-weight: 700; }
-main a:not(.button):not(.explore-card) {
+body:not(.profile-page) .facts strong,
+body:not(.profile-page) main strong { color: #14264a !important; }
+body:not(.profile-page) .tags span { color: #1d347d !important; font-weight: 700; }
+body:not(.profile-page) main a:not(.button):not(.explore-card) {
   color: #153eaa !important;
   font-weight: 600;
   text-decoration-thickness: 1.5px;
 }
-.hero p, .page-hero p {
+body:not(.profile-page) .hero p,
+body:not(.profile-page) .page-hero p {
   color: #ffffff !important;
   text-shadow: 0 1px 2px #08122f80;
   opacity: 1 !important;
 }
-.hero h1, .page-hero h1 { color: #ffffff !important; }
-.hero .eyebrow, .page-hero .eyebrow {
+body:not(.profile-page) .hero h1,
+body:not(.profile-page) .page-hero h1 { color: #ffffff !important; }
+body:not(.profile-page) .hero .eyebrow,
+body:not(.profile-page) .page-hero .eyebrow {
   color: #d6ffff !important;
   text-shadow: 0 1px 2px #08122f80;
 }
-nav a { color: #ffffff !important; font-weight: 700; }
-label { color: #172b50 !important; font-weight: 700; }
-input, textarea, select {
+body:not(.profile-page) nav a { color: #ffffff !important; font-weight: 700; }
+body:not(.profile-page) label { color: #172b50 !important; font-weight: 700; }
+body:not(.profile-page) input,
+body:not(.profile-page) textarea,
+body:not(.profile-page) select {
   color: #17233f !important;
   background: #ffffff !important;
 }
-input::placeholder, textarea::placeholder {
+body:not(.profile-page) input::placeholder,
+body:not(.profile-page) textarea::placeholder {
   color: #596781 !important;
   opacity: 1;
 }
-footer, footer h2, footer p, footer small, footer a {
+body:not(.profile-page) footer,
+body:not(.profile-page) footer h2,
+body:not(.profile-page) footer p,
+body:not(.profile-page) footer small,
+body:not(.profile-page) footer a {
   color: #f4f6ff !important;
   opacity: 1 !important;
 }
 @media (min-width: 1000px) and (min-height: 680px) {
-  body { font-size: 15px; line-height: 1.55; }
-  main p, main li, main dd, main dt {
+  body:not(.profile-page) { font-size: 15px; line-height: 1.55; }
+  body:not(.profile-page) main p,
+  body:not(.profile-page) main li,
+  body:not(.profile-page) main dd,
+  body:not(.profile-page) main dt {
     font-size: .96rem;
     line-height: 1.55;
   }
-  .hero p, .page-hero p { font-size: .96rem; line-height: 1.55; }
-  .explore-card p, .value-card p { font-size: .9rem; line-height: 1.5; }
+  body:not(.profile-page) .hero p,
+  body:not(.profile-page) .page-hero p { font-size: .96rem; line-height: 1.55; }
+  body:not(.profile-page) .explore-card p,
+  body:not(.profile-page) .value-card p { font-size: .9rem; line-height: 1.5; }
 }
 @media (max-width: 999px) {
-  body { font-size: 16px; line-height: 1.65; }
-  main p, main li { font-size: 1rem; line-height: 1.65; }
+  body:not(.profile-page) { font-size: 16px; line-height: 1.65; }
+  body:not(.profile-page) main p,
+  body:not(.profile-page) main li { font-size: 1rem; line-height: 1.65; }
 }
