@@ -1,10 +1,35 @@
-/* Cache all local site backgrounds and page photographs for reliable repeat visits. */
-const CACHE_NAME = "jme-site-images-v9";
-
+/* Preload every image used across the website so repeat visits show them immediately. */
+const CACHE_NAME = "jme-site-images-v10";
+const SITE_IMAGES = [
+  "./images/home-background.jpg",
+  "./images/home-profile.png",
+  "./images/profile-background.jpg",
+  "./images/profile-photo.png",
+  "./images/about-background.jpg",
+  "./images/about-photo.png",
+  "./images/skills-background.png",
+  "./images/skills.png",
+  "./images/documents-background.png",
+  "./images/documents.png",
+  "./images/friends-garden.jpg",
+  "./images/family-sunset.webp",
+  "./images/education.png",
+  "./images/garsen-hometown.png",
+  "./images/contact-us.png",
+  "./images/christmas-card-2027.png",
+  "./images/posts-profile.webp"
+];
 
 self.addEventListener("install", event => {
-  // Activate quickly. Images are cached as visitors open each page, not all at once.
-  event.waitUntil(self.skipWaiting());
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    // Cache each image independently so one missing image cannot block the others.
+    await Promise.allSettled(SITE_IMAGES.map(async path => {
+      const response = await fetch(path, { cache: "reload" });
+      if (response.ok) await cache.put(path, response);
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", event => {
@@ -26,7 +51,7 @@ self.addEventListener("fetch", event => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(request, {ignoreSearch:true});
+    const cached = await cache.match(request, { ignoreSearch: true });
     if (cached) return cached;
     const response = await fetch(request);
     if (response.ok) await cache.put(request, response.clone());
