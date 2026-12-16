@@ -1182,3 +1182,44 @@ body.posts-page main {
   .posts-page main > .panel { padding: 24px 20px; }
   .posts-page #posts-list .post-card { padding: 20px 16px !important; }
 }
+
+
+/* Display each published post as a two-column story: text beside its image. */
+.posts-page #posts-list .post-card.has-post-image {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(280px,.95fr);
+  align-items: center;
+  gap: clamp(20px,3vw,34px);
+}
+.posts-page #posts-list .post-card .post-copy {
+  min-width: 0;
+}
+.posts-page #posts-list .post-card .post-copy h3 {
+  margin-bottom: 10px;
+}
+.posts-page #posts-list .post-card .post-copy p {
+  margin-bottom: 0;
+}
+.posts-page #posts-list .post-card img.post-image {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 460px !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  margin: 0 auto !important;
+  border-radius: 14px !important;
+  background: #f4f6fa !important;
+}
+@media(max-width:760px) {
+  .posts-page #posts-list .post-card.has-post-image {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .posts-page #posts-list .post-card img.post-image {
+    width: 100% !important;
+    max-height: none !important;
+    margin-top: 8px !important;
+  }
+}
