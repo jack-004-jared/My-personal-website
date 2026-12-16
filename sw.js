@@ -1,5 +1,5 @@
 /* Preload every image used across the website so repeat visits show them immediately. */
-const CACHE_NAME = "jme-site-images-v13";
+const CACHE_NAME = "jme-site-images-v14";
 const SITE_IMAGES = [
   "./images/home-background.jpg",
   "./images/home-profile.png",
@@ -52,6 +52,22 @@ self.addEventListener("fetch", event => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
+    const isPostsProfile = url.pathname.endsWith("/images/posts-profile.webp");
+
+    // Always check the latest Posts portrait online first, then refresh the saved copy.
+    if (isPostsProfile) {
+      try {
+        const freshRequest = new Request(request, { cache: "no-store" });
+        const freshResponse = await fetch(freshRequest);
+        if (freshResponse.ok) {
+          await cache.put(request, freshResponse.clone());
+          return freshResponse;
+        }
+      } catch (_) {
+        // If offline, use the last saved portrait below.
+      }
+    }
+
     const cached = await cache.match(request, { ignoreSearch: true });
     if (cached) return cached;
     const response = await fetch(request);
