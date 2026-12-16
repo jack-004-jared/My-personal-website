@@ -1,5 +1,5 @@
 /* Cache all local site backgrounds and page photographs for reliable repeat visits. */
-const CACHE_NAME = "jme-site-images-v8";
+const CACHE_NAME = "jme-site-images-v9";
 
 
 self.addEventListener("install", event => {
