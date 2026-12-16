@@ -13,9 +13,9 @@
 <header class="site-header"><a class="brand" href="index.html">JME<span>.</span></a><nav><a href="index.html">Home</a><a href="profile.html">Profile</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="documents.html" aria-current="page">Documents</a><a href="posts.html">Posts</a><a href="friends.html">Friends & Family</a><a href="education.html">Education</a><a href="hometown.html">Hometown</a><a href="contact.html">Contact</a></nav></header>
 <main>
 <section class="page-hero"><div><p class="eyebrow">FILES AND RESOURCES</p><h1>Shared Documents</h1><p>Documents that I choose to make available to visitors.</p></div><img src="images/documents.png" alt="Documents, folders and laptop in a professional workspace" style="width:100%;height:290px;object-fit:cover;border-radius:22px;border:5px solid #ffffff40;box-shadow:0 15px 40px #090f2d55"></section>
-<section class="panel"><h2>Available Documents</h2>
-  <p>There are no public documents yet. When I add documents, their links will appear here.</p>
-  <p class="muted">To share a document, upload it into the <strong>documents</strong> folder in the GitHub repository, then add its link to this page.</p>
+<section class="panel" id="public-documents"><h2>Available Documents</h2>
+  <p>Open or download the documents shared here.</p>
+  <div id="document-list"><p class="muted">Loading available documents…</p></div>
 </section>
 </main>
 <footer><h2>Jared Madyera Eliud</h2><p>My Life. My Dreams. My Future.</p><small>© <span id="year"></span> Jared Madyera Eliud</small></footer>
@@ -26,5 +26,60 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   });
 }
+</script>
+
+<script>
+(async function () {
+  const list = document.getElementById("document-list");
+  try {
+    const response = await fetch("./content.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Could not load document data");
+    const content = await response.json();
+    const docs = content.uploads && Array.isArray(content.uploads.documents) ? content.uploads.documents : [];
+    const available = docs.filter(doc => doc && doc.data && doc.type === "application/pdf");
+    list.replaceChildren();
+    if (!available.length) {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = "There are no public documents yet.";
+      list.appendChild(empty);
+      return;
+    }
+    available.forEach(doc => {
+      const card = document.createElement("article");
+      card.style.cssText = "margin:18px 0;padding:20px;border:1px solid #ffffff30;border-radius:16px;background:#ffffff0b";
+      const heading = document.createElement("h3");
+      heading.textContent = doc.title || (doc.name === "Jared_Madyera_Eliud_CV.pdf" ? "MY CURRICULUM VITAE" : doc.name || "Document");
+      const info = document.createElement("p");
+      info.className = "muted";
+      info.textContent = doc.name || "PDF document";
+      const actions = document.createElement("p");
+      actions.style.cssText = "display:flex;gap:12px;flex-wrap:wrap";
+      const view = document.createElement("a");
+      view.href = doc.data;
+      view.target = "_blank";
+      view.rel = "noopener";
+      view.textContent = "View full CV";
+      view.style.cssText = "display:inline-block;padding:10px 16px;border-radius:9px;background:#087f70;color:#fff;text-decoration:none;font-weight:700";
+      const download = document.createElement("a");
+      download.href = doc.data;
+      download.download = doc.name || "document.pdf";
+      download.textContent = "Download PDF";
+      download.style.cssText = "display:inline-block;padding:10px 16px;border-radius:9px;background:#111936;color:#fff;text-decoration:none;font-weight:700;border:1px solid #ffffff40";
+      actions.append(view, download);
+      card.append(heading, info, actions);
+      if ((doc.title || "").toUpperCase().includes("CURRICULUM") || (doc.name || "").toLowerCase().includes("cv")) {
+        const preview = document.createElement("iframe");
+        preview.src = doc.data;
+        preview.title = "Curriculum Vitae PDF preview";
+        preview.style.cssText = "width:100%;height:850px;border:1px solid #ffffff30;border-radius:12px;background:#fff";
+        card.appendChild(preview);
+      }
+      list.appendChild(card);
+    });
+  } catch (error) {
+    list.textContent = "Documents could not be loaded. Please refresh the page.";
+  }
+})();
 </script>
 </body></html>
