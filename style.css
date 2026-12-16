@@ -1314,3 +1314,24 @@ body.posts-page main {
     break-after: page;
   }
 }
+
+
+/* Site-wide footer placement: keep the footer and its black bottom rule
+   at the bottom of the viewport on short pages, and after content on long pages. */
+html, body {
+  min-height: 100%;
+}
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+body main {
+  flex: 1 0 auto;
+}
+body footer {
+  flex-shrink: 0;
+  margin-top: auto !important;
+  border-bottom: 3px solid #000000 !important;
+}
