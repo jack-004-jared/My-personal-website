@@ -27,16 +27,21 @@ if (postsList) {
         const body = document.createElement("p");
         body.textContent = post.text || post.body || post.content || "";
 
-        article.append(title, date, body);
+        const copy = document.createElement("div");
+        copy.className = "post-copy";
+        copy.append(title, date, body);
+        article.append(copy);
 
         if (post.image) {
           const image = document.createElement("img");
+          image.className = "post-image";
           image.src = post.image;
           image.alt = post.title || "Post image";
           image.loading = "lazy";
-          image.style.cssText = "display:block;width:auto;height:auto;max-width:100%;max-height:none;object-fit:contain;object-position:center;background:#eef1f8;border-radius:12px;margin:12px auto 0";
+          image.style.cssText = "display:block;width:auto;height:auto;max-width:100%;max-height:none;object-fit:contain;object-position:center;background:#eef1f8;border-radius:12px;margin:0 auto";
           image.onerror = () => { image.alt = "Post image could not be loaded"; };
           article.append(image);
+          article.classList.add("has-post-image");
         }
 
         postsList.append(article);
