@@ -1073,3 +1073,112 @@ body.posts-page main {
   background: transparent !important;
   margin: 14px auto 0 !important;
 }
+
+
+/* Posts page: polished, consistent layout for the hero, greeting and published updates. */
+body.posts-page main {
+  width: min(1180px, 94%) !important;
+  margin: 34px auto 58px !important;
+}
+.posts-page .page-hero {
+  grid-template-columns: minmax(0,1.15fr) minmax(260px,.75fr);
+  gap: clamp(24px,4vw,48px);
+  padding: clamp(28px,5vw,58px);
+  border: 1px solid #ffffff35;
+}
+.posts-page .page-hero > img.posts-profile-photo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 380px !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  justify-self: end;
+  border-radius: 20px;
+}
+.posts-page main > .panel {
+  margin-top: 26px;
+  padding: clamp(24px,4vw,40px);
+  border: 1px solid #e0e6f2;
+  border-radius: 22px;
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 16px 42px #07122f30;
+}
+.posts-page main > .panel > .eyebrow {
+  color: #3456d1 !important;
+  margin: 0 0 10px;
+}
+.posts-page main > .panel h2 {
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+.posts-page main > .panel p {
+  max-width: 900px;
+  line-height: 1.8;
+}
+.posts-page #posts-list {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+.posts-page #posts-list .post-card {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: clamp(20px,3vw,30px) !important;
+  overflow: hidden;
+  border: 1px solid #dfe5f1 !important;
+  border-left: 5px solid #3456d1 !important;
+  border-radius: 18px !important;
+  background: #ffffff !important;
+  box-shadow: 0 10px 28px #17213b12;
+}
+.posts-page #posts-list .post-card h3 {
+  margin: 0 0 7px;
+  color: #203d91 !important;
+  font-size: clamp(1.25rem,2.2vw,1.55rem);
+  line-height: 1.35;
+}
+.posts-page #posts-list .post-card small {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 11px;
+  border-radius: 20px;
+  background: #edf1ff;
+  color: #40527b !important;
+  font-size: .78rem;
+  font-weight: 700;
+}
+.posts-page #posts-list .post-card p {
+  margin: 4px 0 14px;
+  color: #34415e !important;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.posts-page #posts-list .post-card img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  margin: 16px auto 0 !important;
+  border: 1px solid #e5e9f2;
+  border-radius: 14px !important;
+  background: #f5f7fb !important;
+}
+@media(max-width:700px) {
+  body.posts-page main { width: 94% !important; margin-top: 22px !important; }
+  .posts-page .page-hero { grid-template-columns: 1fr; padding: 26px 22px; }
+  .posts-page .page-hero > img.posts-profile-photo {
+    width: min(100%,340px) !important;
+    max-width: 340px !important;
+    justify-self: center;
+  }
+  .posts-page main > .panel { padding: 24px 20px; }
+  .posts-page #posts-list .post-card { padding: 20px 16px !important; }
+}
