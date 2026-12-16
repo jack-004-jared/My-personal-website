@@ -1391,3 +1391,24 @@ html.posts-page{
 }
 body.posts-page{min-height:100vh;background:transparent !important;}
 @media(max-width:768px){html.posts-page{background-attachment:scroll !important;}}
+
+
+/* Posts page: ensure the city-lights background covers the entire document height. */
+html.posts-page {
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  background-color: #07152f !important;
+  background-image: linear-gradient(rgba(5,13,34,.48),rgba(5,13,34,.58)), url("./images/posts-city-lights.jpg") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+body.posts-page {
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  background: transparent !important;
+}
+@media (max-width: 768px) {
+  html.posts-page { background-attachment: scroll !important; }
+}
