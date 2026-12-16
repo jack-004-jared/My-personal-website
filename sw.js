@@ -1,5 +1,5 @@
 /* Preload every image used across the website so repeat visits show them immediately. */
-const CACHE_NAME = "jme-site-images-v10";
+const CACHE_NAME = "jme-site-images-v11";
 const SITE_IMAGES = [
   "./images/home-background.jpg",
   "./images/home-profile.png",
@@ -17,7 +17,8 @@ const SITE_IMAGES = [
   "./images/garsen-hometown.png",
   "./images/contact-us.png",
   "./images/christmas-card-2027.png",
-  "./images/posts-profile.webp"
+  "./images/posts-profile.webp",
+  "./images/posts-city-lights.jpg"
 ];
 
 self.addEventListener("install", event => {
