@@ -5,13 +5,10 @@
 <title>Posts | Jared Madyera Eliud</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=posts-side-by-side-2">
+<link rel="stylesheet" href="style.css?v=posts-side-by-side-3">
 
 <link rel="preload" as="image" href="images/home-background.jpg">
 <style>
-  /* Reveal the Posts hero text and portrait together after the portrait is ready. */
-  .posts-page .page-hero{opacity:0;visibility:hidden;transition:opacity .18s ease;}
-  .posts-page.posts-hero-ready .page-hero{opacity:1;visibility:visible;}
 </style>
 </head><body class="posts-page">
 <div class="topbar"><strong>JARED MADYERA ELIUD</strong><span>My Life · My Journey</span></div>
@@ -27,35 +24,25 @@
   <a class="button" href="christmas-card-2027.html">View My Christmas Card</a>
 </section>
 <section class="panel"><h2>Latest Updates</h2><div id="posts-list"><p class="muted">Loading posts…</p></div></section>
-<script src="posts.js?v=20261216-side-by-side-1"></script>
+<script src="posts.js?v=20261216-fast-load-1"></script>
 </main>
 <footer><h2>Jared Madyera Eliud</h2><p>My Life. My Dreams. My Future.</p><small>© <span id="year"></span> Jared Madyera Eliud</small></footer>
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
-(async function(){
-  const hero = document.querySelector(".posts-page .page-hero");
+(function(){
   const photo = document.querySelector(".posts-page .posts-profile-photo");
-  if (!hero || !photo) return;
-
-  const originalPhoto = photo.getAttribute("src");
-  try {
-    const response = await fetch("./content.json?v=" + Date.now(), {cache:"no-store"});
-    if (!response.ok) throw new Error("Could not load website content.");
-    const siteContent = await response.json();
-    const customPhoto = siteContent.posts_page_profile_photo;
-
-    if (typeof customPhoto === "string" && customPhoto.startsWith("data:image/")) {
-      photo.src = customPhoto;
-      await photo.decode();
-    }
-  } catch (error) {
-    console.warn("Custom Posts profile photo could not be displayed; using the original photo.", error);
-    photo.src = originalPhoto;
-    try { await photo.decode(); } catch (_) {}
-  } finally {
-    document.body.classList.add("posts-hero-ready");
-  }
-})();
+  if (!photo) return;
+  // Keep the page visible immediately; update the portrait only if a saved custom image exists.
+  fetch("./content.json", {cache:"force-cache"})
+    .then(response => response.ok ? response.json() : null)
+    .then(siteContent => {
+      const customPhoto = siteContent && siteContent.posts_page_profile_photo;
+      if (typeof customPhoto === "string" && customPhoto.startsWith("data:image/")) {
+        photo.src = customPhoto;
+      }
+    })
+    .catch(() => {});
+})();;
 </script>
 <script>
 if ("serviceWorker" in navigator) {
