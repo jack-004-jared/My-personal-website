@@ -1335,3 +1335,23 @@ body footer {
   margin-top: auto !important;
   border-bottom: 3px solid #000000 !important;
 }
+
+
+/* Profile page: make its background image cover the complete page area. */
+html:has(body.profile-page) {
+  min-height: 100%;
+  background-color: #111936;
+}
+body.profile-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+@media (max-width: 768px) {
+  body.profile-page {
+    background-attachment: scroll !important;
+  }
+}
