@@ -1673,3 +1673,22 @@ body.profile-page .profile-motto { padding: 18px 20px; }
   }
   body.profile-page .profile-info-card p { font-size: .95rem; }
 }
+
+
+/* Make only the Profile photograph noticeably larger while keeping its full image visible. */
+body.profile-page main > .page-hero > img.portrait {
+  width: clamp(340px, 34vw, 440px) !important;
+  min-width: 340px;
+  max-width: 440px !important;
+  height: clamp(340px, 34vw, 440px) !important;
+  object-fit: contain !important;
+  flex: 0 0 auto;
+}
+@media (max-width: 850px) {
+  body.profile-page main > .page-hero > img.portrait {
+    width: min(86vw, 360px) !important;
+    min-width: 0;
+    max-width: 360px !important;
+    height: min(86vw, 360px) !important;
+  }
+}
