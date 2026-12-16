@@ -1,36 +1,10 @@
 /* Cache all local site backgrounds and page photographs for reliable repeat visits. */
-const CACHE_NAME = "jme-site-images-v7";
-const IMAGE_FILES = [
-  "./images/home-background.jpg",
-  "./images/profile-background.jpg",
-  "./images/about-background.jpg",
-  "./images/skills-background.png",
-  "./images/documents-background.png",
-  "./images/friends-garden.jpg",
-  "./images/home-profile.png",
-  "./images/profile-photo.png",
-  "./images/about-photo.png",
-  "./images/skills.png",
-  "./images/documents.png",
-  "./images/family-sunset.webp",
-  "./images/education.png",
-  "./images/garsen-hometown.png",
-  "./images/contact-us.png",
-  "./images/ghgh.png",
-  "./images/christmas-card-2027.png",
-  "./images/posts-profile.webp"
-];
+const CACHE_NAME = "jme-site-images-v8";
+
 
 self.addEventListener("install", event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    // Cache each image independently so one missing asset cannot cancel installation.
-    await Promise.allSettled(IMAGE_FILES.map(async file => {
-      const response = await fetch(file, { cache: "reload" });
-      if (response.ok) await cache.put(file, response);
-    }));
-    await self.skipWaiting();
-  })());
+  // Activate quickly. Images are cached as visitors open each page, not all at once.
+  event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener("activate", event => {
