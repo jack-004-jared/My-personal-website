@@ -1266,14 +1266,14 @@ body.posts-page main {
 }
 
 
-/* Give every published post an A5 portrait page layout. */
+/* Give every published post an A5 landscape page layout. */
 .posts-page #posts-list .post-card {
   box-sizing: border-box !important;
-  width: min(148mm, 100%) !important;
-  max-width: 148mm !important;
-  min-height: 210mm !important;
+  width: min(210mm, 100%) !important;
+  max-width: 210mm !important;
+  min-height: 148mm !important;
   margin: 0 auto !important;
-  padding: 12mm !important;
+  padding: 9mm !important;
   border-radius: 3mm !important;
   break-inside: avoid;
 }
@@ -1288,26 +1288,27 @@ body.posts-page main {
 .posts-page #posts-list .post-card img.post-image {
   width: 100% !important;
   max-width: 100% !important;
-  max-height: 125mm !important;
+  max-height: 112mm !important;
   height: auto !important;
   object-fit: contain !important;
 }
 @media(max-width:760px) {
   .posts-page #posts-list .post-card {
     width: 100% !important;
-    max-width: 148mm !important;
-    min-height: 210mm !important;
-    padding: 9mm !important;
+    max-width: 210mm !important;
+    min-height: 148mm !important;
+    padding: 7mm !important;
   }
   .posts-page #posts-list .post-card.has-post-image {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
 @media print {
+  @page { size: A5 landscape; margin: 0; }
   .posts-page #posts-list .post-card {
-    width: 148mm !important;
-    min-height: 210mm !important;
-    max-width: 148mm !important;
+    width: 210mm !important;
+    min-height: 148mm !important;
+    max-width: 210mm !important;
     margin: 0 auto 8mm !important;
     page-break-after: always;
     break-after: page;
