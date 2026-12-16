@@ -1,5 +1,5 @@
 /* Preload every image used across the website so repeat visits show them immediately. */
-const CACHE_NAME = "jme-site-images-v12";
+const CACHE_NAME = "jme-site-images-v13";
 const SITE_IMAGES = [
   "./images/home-background.jpg",
   "./images/home-profile.png",
