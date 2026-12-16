@@ -33,7 +33,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
   const photo = document.querySelector(".posts-page .posts-profile-photo");
   if (!photo) return;
   // Keep the page visible immediately; update the portrait only if a saved custom image exists.
-  fetch("./content.json", {cache:"force-cache"})
+  fetch("./content.json", {cache:"no-cache"})
     .then(response => response.ok ? response.json() : null)
     .then(siteContent => {
       const customPhoto = siteContent && siteContent.posts_page_profile_photo;
@@ -42,7 +42,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
       }
     })
     .catch(() => {});
-})();;
+})();
 </script>
 <script>
 if ("serviceWorker" in navigator) {
