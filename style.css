@@ -1716,3 +1716,27 @@ body.profile-page main > .page-hero > img.portrait {
     height: min(96vw, 400px) !important;
   }
 }
+
+
+/* Keep the previously enlarged profile-photo width while using a tall oval frame. */
+body.profile-page main > .page-hero > img.portrait {
+  width: clamp(340px, 34vw, 440px) !important;
+  min-width: 340px;
+  max-width: 440px !important;
+  height: clamp(410px, 39vw, 470px) !important;
+  border-radius: 50% / 50% !important;
+  object-fit: cover !important;
+  object-position: center;
+  border: 7px solid #172f78 !important;
+  outline: 3px solid #d9e4ff;
+  outline-offset: 5px;
+  box-shadow: 0 18px 42px #08122f45;
+}
+@media (max-width: 850px) {
+  body.profile-page main > .page-hero > img.portrait {
+    width: min(86vw, 360px) !important;
+    min-width: 0;
+    max-width: 360px !important;
+    height: min(108vw, 440px) !important;
+  }
+}
