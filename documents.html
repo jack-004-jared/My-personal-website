@@ -49,7 +49,7 @@ if ("serviceWorker" in navigator) {
       list.appendChild(empty);
       return;
     }
-    available.forEach(doc => {
+    for (const doc of available) {
       const card = document.createElement("article");
       card.style.cssText = "margin:18px 0;padding:20px;border:1px solid #ffffff30;border-radius:16px;background:#ffffff0b";
       const heading = document.createElement("h3");
@@ -80,7 +80,7 @@ if ("serviceWorker" in navigator) {
       actions.append(view, download);
       card.append(heading, info, actions);
       list.appendChild(card);
-    });
+    }
   } catch (error) {
     list.textContent = "Documents could not be loaded. Please refresh the page.";
     console.error("Documents page error:", error);
