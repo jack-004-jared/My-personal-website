@@ -1264,3 +1264,52 @@ body.posts-page main {
     padding-block: 0;
   }
 }
+
+
+/* Give every published post an A5 portrait page layout. */
+.posts-page #posts-list .post-card {
+  box-sizing: border-box !important;
+  width: min(148mm, 100%) !important;
+  max-width: 148mm !important;
+  min-height: 210mm !important;
+  margin: 0 auto !important;
+  padding: 12mm !important;
+  border-radius: 3mm !important;
+  break-inside: avoid;
+}
+.posts-page #posts-list .post-card.has-post-image {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 6mm !important;
+}
+.posts-page #posts-list .post-card .post-copy {
+  overflow-wrap: anywhere;
+}
+.posts-page #posts-list .post-card img.post-image {
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 125mm !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+@media(max-width:760px) {
+  .posts-page #posts-list .post-card {
+    width: 100% !important;
+    max-width: 148mm !important;
+    min-height: 210mm !important;
+    padding: 9mm !important;
+  }
+  .posts-page #posts-list .post-card.has-post-image {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@media print {
+  .posts-page #posts-list .post-card {
+    width: 148mm !important;
+    min-height: 210mm !important;
+    max-width: 148mm !important;
+    margin: 0 auto 8mm !important;
+    page-break-after: always;
+    break-after: page;
+  }
+}
