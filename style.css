@@ -1594,3 +1594,35 @@ body:not(.profile-page) footer a {
   body:not(.profile-page) main p,
   body:not(.profile-page) main li { font-size: 1rem; line-height: 1.65; }
 }
+
+
+/* Profile page: let the main blue profile section occupy at least
+   three quarters of the visible page, while preserving its original content. */
+body.profile-page main {
+  width: min(1360px, 96%);
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+body.profile-page main > .page-hero {
+  width: 100%;
+  min-height: 75vh;
+  align-items: center;
+  padding: clamp(30px, 4vw, 58px);
+  gap: clamp(22px, 3vw, 40px);
+}
+body.profile-page main > .page-hero > .panel {
+  width: 100%;
+  align-self: center;
+}
+@media (max-width: 850px) {
+  body.profile-page main {
+    width: 94%;
+    min-height: 0;
+  }
+  body.profile-page main > .page-hero {
+    min-height: 75vh;
+    padding: 28px 22px;
+  }
+}
