@@ -1355,3 +1355,25 @@ body.profile-page {
     background-attachment: scroll !important;
   }
 }
+
+
+/* Final Profile footer contrast fix: keep every footer line readable on navy. */
+body.profile-page footer,
+html.profile-page body footer {
+  background:#0b1026 !important;
+  color:#eef2ff !important;
+  border-top:3px solid #35b8e8 !important;
+  border-bottom:3px solid #000000 !important;
+}
+body.profile-page footer h2,
+body.profile-page footer p,
+body.profile-page footer small,
+body.profile-page footer a,
+html.profile-page body footer h2,
+html.profile-page body footer p,
+html.profile-page body footer small,
+html.profile-page body footer a {
+  color:#eef2ff !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
