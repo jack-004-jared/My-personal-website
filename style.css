@@ -1626,3 +1626,50 @@ body.profile-page main > .page-hero > .panel {
     padding: 28px 22px;
   }
 }
+
+
+/* Profile page size enhancement: larger blue section, portrait and content cards. */
+body.profile-page main {
+  width: min(1480px, 98%);
+}
+body.profile-page main > .page-hero {
+  width: 100%;
+  min-height: 82vh;
+  padding: clamp(36px, 4.5vw, 68px);
+  gap: clamp(28px, 4vw, 52px);
+}
+body.profile-page main > .page-hero > .portrait {
+  width: clamp(280px, 27vw, 360px) !important;
+  max-width: 360px !important;
+  height: clamp(280px, 27vw, 360px) !important;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+body.profile-page main > .page-hero > .profile-details {
+  flex: 1 1 620px;
+  padding: clamp(26px, 3.5vw, 44px);
+  gap: 22px;
+}
+body.profile-page .profile-intro { font-size: 1.05rem; line-height: 1.7; }
+body.profile-page .profile-extra-grid { gap: 16px; }
+body.profile-page .profile-info-card { padding: 19px; }
+body.profile-page .profile-info-card h2 { font-size: 1.2rem; }
+body.profile-page .profile-info-card p { font-size: .98rem; line-height: 1.65; }
+body.profile-page .profile-motto { padding: 18px 20px; }
+@media (max-width: 850px) {
+  body.profile-page main > .page-hero {
+    min-height: 0;
+    padding: 26px 20px;
+    gap: 22px;
+  }
+  body.profile-page main > .page-hero > .portrait {
+    width: min(78vw, 320px) !important;
+    max-width: 320px !important;
+    height: min(78vw, 320px) !important;
+  }
+  body.profile-page main > .page-hero > .profile-details {
+    flex-basis: auto;
+    padding: 22px 18px;
+  }
+  body.profile-page .profile-info-card p { font-size: .95rem; }
+}
