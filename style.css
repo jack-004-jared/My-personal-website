@@ -1479,3 +1479,82 @@ body.posts-page {
   main { margin-top: 18px; margin-bottom: 24px; }
   footer { padding: 22px 16px; }
 }
+
+
+/* Final website-wide readability and text-contrast enhancement */
+body {
+  color: #17233f !important;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+main p, main li, main dd, main dt,
+main .muted, .post-card p, .friends-card p,
+.friends-intro p, .friends-note p,
+.value-card p, .explore-card p {
+  color: #263653 !important;
+  opacity: 1 !important;
+}
+main p, main li { font-size: 1rem; line-height: 1.65; }
+main h1, main h2, main h3, main h4 {
+  color: #172f78;
+  text-shadow: none;
+}
+.panel, .post-card, .friends-card, .friends-intro,
+.value-card, .explore-card, .facts div, .timeline article {
+  color: #17233f;
+}
+.panel p, .panel li, .post-card p,
+.timeline article p, .friends-card p {
+  color: #263653 !important;
+}
+.facts small, .post-card small, .muted,
+.contact-links span, .value-card p {
+  color: #3c4c69 !important;
+  opacity: 1 !important;
+}
+.facts strong, main strong { color: #14264a !important; }
+.tags span { color: #1d347d !important; font-weight: 700; }
+main a:not(.button):not(.explore-card) {
+  color: #153eaa !important;
+  font-weight: 600;
+  text-decoration-thickness: 1.5px;
+}
+.hero p, .page-hero p {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px #08122f80;
+  opacity: 1 !important;
+}
+.hero h1, .page-hero h1 { color: #ffffff !important; }
+.hero .eyebrow, .page-hero .eyebrow {
+  color: #d6ffff !important;
+  text-shadow: 0 1px 2px #08122f80;
+}
+nav a { color: #ffffff !important; font-weight: 700; }
+label { color: #172b50 !important; font-weight: 700; }
+input, textarea, select {
+  color: #17233f !important;
+  background: #ffffff !important;
+}
+input::placeholder, textarea::placeholder {
+  color: #596781 !important;
+  opacity: 1;
+}
+footer, footer h2, footer p, footer small, footer a {
+  color: #f4f6ff !important;
+  opacity: 1 !important;
+}
+@media (min-width: 1000px) and (min-height: 680px) {
+  body { font-size: 15px; line-height: 1.55; }
+  main p, main li, main dd, main dt {
+    font-size: .96rem;
+    line-height: 1.55;
+  }
+  .hero p, .page-hero p { font-size: .96rem; line-height: 1.55; }
+  .explore-card p, .value-card p { font-size: .9rem; line-height: 1.5; }
+}
+@media (max-width: 999px) {
+  body { font-size: 16px; line-height: 1.65; }
+  main p, main li { font-size: 1rem; line-height: 1.65; }
+}
