@@ -59,14 +59,21 @@ if ("serviceWorker" in navigator) {
       info.textContent = doc.name || "PDF document";
       const actions = document.createElement("p");
       actions.style.cssText = "display:flex;gap:12px;flex-wrap:wrap";
+      // Convert the embedded PDF data into a Blob URL. This is more reliable
+      // than opening a very long data: URL in a new browser tab.
+      const pdfBlob = await fetch(doc.data).then(pdfResponse => {
+        if (!pdfResponse.ok) throw new Error("Could not prepare PDF");
+        return pdfResponse.blob();
+      });
+      const pdfUrl = URL.createObjectURL(pdfBlob);
       const view = document.createElement("a");
-      view.href = doc.data;
+      view.href = pdfUrl;
       view.target = "_blank";
       view.rel = "noopener";
       view.textContent = "View full CV";
       view.style.cssText = "display:inline-block;padding:10px 16px;border-radius:9px;background:#087f70;color:#fff;text-decoration:none;font-weight:700";
       const download = document.createElement("a");
-      download.href = doc.data;
+      download.href = pdfUrl;
       download.download = doc.name || "document.pdf";
       download.textContent = "Download PDF";
       download.style.cssText = "display:inline-block;padding:10px 16px;border-radius:9px;background:#111936;color:#fff;text-decoration:none;font-weight:700;border:1px solid #ffffff40";
