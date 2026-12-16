@@ -1,7 +1,7 @@
 const postsList = document.getElementById("posts-list");
 
 if (postsList) {
-  fetch("./posts.json?v=" + Date.now(), { cache: "no-store" })
+  fetch("./posts.json", { cache: "no-cache" })
     .then(response => {
       if (!response.ok) throw new Error("Posts file returned HTTP " + response.status);
       return response.json();
