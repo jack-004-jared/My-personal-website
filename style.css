@@ -1412,3 +1412,70 @@ body.posts-page {
 @media (max-width: 768px) {
   html.posts-page { background-attachment: scroll !important; }
 }
+
+
+/* Compact, viewport-conscious layout across the site */
+@media (min-width: 1000px) and (min-height: 680px) {
+  body { font-size: 14px; line-height: 1.42; }
+  .topbar { padding: 5px 4%; font-size: .75rem; }
+  .site-header { padding: 7px 3.5%; gap: 10px; }
+  .brand { font-size: 1.45rem; }
+  nav { gap: 2px; }
+  nav a { padding: 6px 8px; font-size: .73rem; }
+  main { width: min(1240px, 94%); margin: 12px auto 14px; min-height: 0; }
+  .hero, .page-hero { gap: 22px; padding: 22px 28px; border-radius: 20px; }
+  .hero h1, .page-hero h1 { font-size: clamp(2rem, 3.5vw, 3.2rem); margin: 5px 0 9px; }
+  .hero p, .page-hero p, main p { font-size: .88rem; line-height: 1.42; margin-top: 6px; margin-bottom: 8px; }
+  .hero-img, .page-hero img { height: 190px; border-radius: 16px; }
+  .panel { padding: 15px 19px; margin-top: 12px; border-radius: 16px; }
+  .panel h2 { font-size: 1.35rem; margin-bottom: 6px; }
+  .panel h2:not(:first-child) { margin-top: 12px; }
+  .facts { gap: 8px; }
+  .facts div { padding: 10px; }
+  .cards, .friends-grid { gap: 10px; }
+  .cards .panel { margin-top: 10px; }
+  .timeline article { padding: 6px 12px 8px; margin: 7px 0; }
+  .explore-section { margin-top: 12px; }
+  .explore-grid { gap: 10px; }
+  .explore-card { padding: 13px; }
+  .explore-card p { font-size: .8rem; line-height: 1.35; }
+  .about-content { gap: 12px; margin-top: 12px; }
+  .about-content .panel { padding: 15px; }
+  .value-grid { gap: 8px; margin-top: 10px; }
+  .value-card { padding: 10px; }
+  .value-card p { font-size: .78rem; line-height: 1.35; }
+  .friends-intro { margin: 12px 0 10px; padding: 15px 18px; }
+  .friends-card { padding: 15px; }
+  .friends-icon { width: 36px; height: 36px; margin-bottom: 8px; }
+  .friends-note { margin-top: 10px; padding: 12px 16px; }
+  .skills-page .page-hero, .profile-page .page-hero { min-height: 0; padding: 22px 28px; gap: 22px; }
+  .skills-page .page-hero img { height: 220px; }
+  .skills-page .cards { gap: 12px; margin-top: 12px; }
+  .skills-page .cards .panel { min-height: 0; padding: 18px 16px; }
+  .skills-page .cards .panel h2 { margin-bottom: 10px; font-size: 1.25rem; }
+  .skills-page .cards .panel ul { gap: 6px; }
+  .skills-page .cards .panel li { padding: 7px 9px 7px 30px; font-size: .82rem; }
+  .skills-page .cards .panel:nth-child(3) p { padding: 10px; font-size: .86rem; line-height: 1.45; }
+  .profile-page main { width: min(1180px, 94%); }
+  .profile-page .page-hero { min-height: 0; padding: 18px 24px; }
+  .profile-page .page-hero .portrait { width: 230px !important; max-width: 230px !important; height: 230px !important; }
+  .profile-page .panel { margin: 0; padding: 14px; }
+  .contact-panel { max-width: 100%; }
+  label { margin-top: 6px; font-size: .82rem; }
+  input, textarea { padding: 8px 10px; margin-top: 3px; font-size: .85rem; }
+  textarea { min-height: 64px; }
+  .button { padding: 8px 14px; margin-top: 5px; font-size: .82rem; }
+  footer { padding: 10px 14px; margin-top: 10px !important; }
+  footer h2 { font-size: 1.2rem; }
+  footer p { margin: 2px 0; font-size: .78rem; }
+  footer small { font-size: .7rem; }
+  .posts-page main > .panel { padding: 12px 16px; }
+  .posts-page .post-card { padding: 10px; margin: 7px 0; }
+  .documents-page .page-hero img { height: 180px !important; }
+  .documents-page #public-documents > p:not(.eyebrow) { display: none; }
+  .contact-page .contact-panel > p:not(.eyebrow):not(.muted) { font-size: .8rem; line-height: 1.3; }
+}
+@media (max-width: 999px) {
+  main { margin-top: 18px; margin-bottom: 24px; }
+  footer { padding: 22px 16px; }
+}
