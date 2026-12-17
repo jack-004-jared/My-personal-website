@@ -59,10 +59,7 @@ if ("serviceWorker" in navigator) {
       const card = document.createElement("article");
       card.className = "document-card";
       const heading = document.createElement("h3");
-      heading.textContent = doc.title || "MY CURRICULUM VITAE";
-      const info = document.createElement("p");
-      info.textContent = doc.name || "PDF document";
-      info.className = "document-filename";
+      heading.textContent = "Curriculum Vitae";
       const actions = document.createElement("div");
       actions.className = "document-actions";
       try {
@@ -76,17 +73,20 @@ if ("serviceWorker" in navigator) {
         view.target = "_blank";
         view.rel = "noopener";
         view.className = "document-button view-document";
-        view.textContent = "View CV";
+        view.textContent = "View";
         const download = document.createElement("a");
         download.href = pdfUrl;
         download.download = doc.name || "Jared_Madyera_Eliud_CV.pdf";
         download.className = "document-button download-document";
-        download.textContent = "Download CV";
+        download.textContent = "Download";
         actions.append(view, download);
       } catch (err) {
-        info.textContent = "The CV file could not be opened. Please contact me for a copy.";
+        const error = document.createElement("p");
+        error.className = "muted";
+        error.textContent = "The CV file could not be opened. Please try again later.";
+        card.appendChild(error);
       }
-      card.append(heading, info, actions);
+      card.append(heading, actions);
       list.appendChild(card);
     });
   } catch (error) {
@@ -94,5 +94,5 @@ if ("serviceWorker" in navigator) {
     console.error("Documents page error:", error);
   }
 })();
-</script>>
+</script>
 </body></html>
