@@ -5,7 +5,7 @@
 <title>Documents | Jared Madyera Eliud</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=fit-layout-20261216">
+<link rel="stylesheet" href="style.css?v=documents-visible-20261217">
 <link rel="preload" as="image" href="images/documents-background.png">
   <link rel="preload" as="image" href="images/documents.png">
 </head><body class="documents-page">
@@ -37,62 +37,62 @@ if ("serviceWorker" in navigator) {
 <script>
 (async function () {
   const list = document.getElementById("document-list");
+  const showError = (message) => {
+    list.innerHTML = "";
+    const p = document.createElement("p");
+    p.className = "muted";
+    p.textContent = message;
+    list.appendChild(p);
+  };
   try {
-    const response = await fetch("./content.json?v=cv-display-2", { cache: "no-store" });
-    if (!response.ok) throw new Error("Could not load document data");
+    const response = await fetch("./content.json?v=documents-buttons-20261217", { cache: "no-store" });
+    if (!response.ok) throw new Error("Document data unavailable");
     const content = await response.json();
-    const docs = content.uploads && Array.isArray(content.uploads.documents) ? content.uploads.documents : [];
-    const available = docs.filter(doc => doc && doc.data && doc.type === "application/pdf");
+    const docs = Array.isArray(content?.uploads?.documents) ? content.uploads.documents : [];
+    const available = docs.filter(doc => doc && doc.type === "application/pdf" && typeof doc.data === "string");
     list.replaceChildren();
     if (!available.length) {
-      const empty = document.createElement("p");
-      empty.className = "muted";
-      empty.textContent = "There are no public documents yet.";
-      list.appendChild(empty);
+      showError("No CV has been uploaded yet.");
       return;
     }
-    for (const doc of available) {
+    available.forEach((doc) => {
       const card = document.createElement("article");
-      card.style.cssText = "margin:18px 0;padding:20px;border:1px solid #ffffff30;border-radius:16px;background:#ffffff0b";
+      card.className = "document-card";
       const heading = document.createElement("h3");
-      heading.textContent = doc.title || (doc.name === "Jared_Madyera_Eliud_CV.pdf" ? "MY CURRICULUM VITAE" : doc.name || "Document");
+      heading.textContent = doc.title || "MY CURRICULUM VITAE";
       const info = document.createElement("p");
-      info.className = "muted";
       info.textContent = doc.name || "PDF document";
-      const actions = document.createElement("p");
-      actions.style.cssText = "display:flex;gap:12px;flex-wrap:wrap";
+      info.className = "document-filename";
+      const actions = document.createElement("div");
+      actions.className = "document-actions";
       try {
-        // Decode the embedded base64 directly. Fetching a data URL can fail
-        // in some browser/privacy configurations, while Blob construction is reliable.
-        const encoded = String(doc.data).split(",").pop().replace(/\\s/g, "");
+        const encoded = doc.data.split(",").pop().replace(/\s/g, "");
         const binary = atob(encoded);
         const bytes = new Uint8Array(binary.length);
         for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-        const pdfBlob = new Blob([bytes], { type: "application/pdf" });
-        const pdfUrl = URL.createObjectURL(pdfBlob);
+        const pdfUrl = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
         const view = document.createElement("a");
         view.href = pdfUrl;
         view.target = "_blank";
         view.rel = "noopener";
-        view.textContent = "View full CV";
-        view.style.cssText = "display:inline-block;padding:10px 16px;border-radius:9px;background:#087f70;color:#fff;text-decoration:none;font-weight:700";
+        view.className = "document-button view-document";
+        view.textContent = "View CV";
         const download = document.createElement("a");
         download.href = pdfUrl;
-        download.download = doc.name || "document.pdf";
-        download.textContent = "Download PDF";
-        download.style.cssText = "display:inline-block;padding:10px 16px;border-radius:9px;background:#111936;color:#fff;text-decoration:none;font-weight:700;border:1px solid #ffffff40";
+        download.download = doc.name || "Jared_Madyera_Eliud_CV.pdf";
+        download.className = "document-button download-document";
+        download.textContent = "Download CV";
         actions.append(view, download);
-      } catch (fileError) {
-        info.textContent = "This PDF could not be prepared. Please contact me for a copy.";
-        console.error("Could not prepare document:", fileError);
+      } catch (err) {
+        info.textContent = "The CV file could not be opened. Please contact me for a copy.";
       }
       card.append(heading, info, actions);
       list.appendChild(card);
-    }
+    });
   } catch (error) {
-    list.textContent = "Documents could not be loaded. Please refresh the page.";
+    showError("The CV could not be loaded right now. Please try again shortly.");
     console.error("Documents page error:", error);
   }
 })();
-</script>
+</script>>
 </body></html>
