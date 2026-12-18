@@ -1,6 +1,9 @@
 /* Preload every image used across the website so repeat visits show them immediately. */
-const CACHE_NAME = "jme-site-images-v18";
+const CACHE_NAME = "jme-site-assets-v19";
 const SITE_IMAGES = [
+  "./content.json",
+  "./posts.json",
+  "./posts.js",
   "./images/home-background.jpg",
   "./images/home-profile.png",
   "./images/profile-background.jpg",
@@ -48,15 +51,16 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
-  const extensions = ["png", "jpg", "jpeg", "webp", "gif", "svg"];
+  const extensions = ["png", "jpg", "jpeg", "webp", "gif", "svg", "json", "js"];
   if (request.method !== "GET" || url.origin !== self.location.origin ||
       !extensions.includes(url.pathname.split(".").pop().toLowerCase())) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const isPostsProfile = url.pathname.endsWith("/images/posts-profile.webp");
+    const isDataAsset = /\\.(json|js)$/.test(url.pathname);
 
-    // Always check the latest Posts portrait online first, then refresh the saved copy.
+    // Keep page data and scripts available from the saved cache for fast repeat and offline visits.\n    if (isDataAsset) {\n      const saved = await cache.match(request, { ignoreSearch: true });\n      if (saved) return saved;\n    }\n\n    // Always check the latest Posts portrait online first, then refresh the saved copy.
     if (isPostsProfile) {
       try {
         const freshRequest = new Request(request, { cache: "no-store" });
