@@ -58,9 +58,15 @@ self.addEventListener("fetch", event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const isPostsProfile = url.pathname.endsWith("/images/posts-profile.webp");
-    const isDataAsset = /\\.(json|js)$/.test(url.pathname);
+    const isDataAsset = /\.(json|js)$/.test(url.pathname);
 
-    // Keep page data and scripts available from the saved cache for fast repeat and offline visits.\n    if (isDataAsset) {\n      const saved = await cache.match(request, { ignoreSearch: true });\n      if (saved) return saved;\n    }\n\n    // Always check the latest Posts portrait online first, then refresh the saved copy.
+    // Keep page data and scripts available from the saved cache for fast repeat and offline visits.
+    if (isDataAsset) {
+      const saved = await cache.match(request, { ignoreSearch: true });
+      if (saved) return saved;
+    }
+
+    // Always check the latest Posts portrait online first, then refresh the saved copy.
     if (isPostsProfile) {
       try {
         const freshRequest = new Request(request, { cache: "no-store" });
