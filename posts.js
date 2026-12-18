@@ -1,7 +1,10 @@
 const postsList = document.getElementById("posts-list");
 
 if (postsList) {
-  (async () => {\n    const cached = "caches" in window ? await caches.match("./posts.json") : null;\n    return cached || fetch("./posts.json", { cache: "default" });\n  })()
+  (async () => {
+    const cached = "caches" in window ? await caches.match("./posts.json") : null;
+    return cached || fetch("./posts.json", { cache: "default" });
+  })()
     .then(response => {
       if (!response.ok) throw new Error("Posts file returned HTTP " + response.status);
       return response.json();
