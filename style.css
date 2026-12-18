@@ -1740,3 +1740,35 @@ body.profile-page main > .page-hero > img.portrait {
     height: min(108vw, 440px) !important;
   }
 }
+
+
+/* Contact page: increase text size for easier reading. */
+body.contact-page .contact-panel > p:not(.eyebrow) {
+  font-size: 1.12rem !important;
+  line-height: 1.85 !important;
+}
+body.contact-page .contact-panel label {
+  font-size: 1.08rem !important;
+}
+body.contact-page .contact-panel input,
+body.contact-page .contact-panel textarea {
+  font-size: 1.05rem !important;
+  line-height: 1.65 !important;
+  padding: 14px 16px !important;
+}
+body.contact-page .contact-panel .muted {
+  font-size: 1rem !important;
+  line-height: 1.75 !important;
+}
+body.contact-page .contact-panel .button {
+  font-size: 1.05rem !important;
+}
+@media (min-width: 1000px) and (min-height: 680px) {
+  body.contact-page .contact-panel > p:not(.eyebrow) {
+    font-size: 1.12rem !important;
+    line-height: 1.8 !important;
+  }
+  body.contact-page .contact-panel label { font-size: 1.08rem !important; }
+  body.contact-page .contact-panel input,
+  body.contact-page .contact-panel textarea { font-size: 1.05rem !important; }
+}
