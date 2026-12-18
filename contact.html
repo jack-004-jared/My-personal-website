@@ -6,6 +6,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=fit-layout-20261216">
+
+<style>
+/* Larger, easier-to-read typography on the Contact page */
+.contact-page .contact-panel p:not(.eyebrow) { font-size: 21px; line-height: 1.85; }
+.contact-page .contact-panel h2 { font-size: 30px; line-height: 1.35; }
+.contact-page #message-form label { display: block; font-size: 21px; font-weight: 700; margin: 18px 0 8px; }
+.contact-page #message-form input:not([type="hidden"]):not([name="_honey"]),
+.contact-page #message-form textarea { font-size: 20px; line-height: 1.5; padding: 15px 16px; }
+.contact-page #message-form textarea { min-height: 180px; }
+.contact-page #message-form button { font-size: 20px; padding: 15px 28px; }
+.contact-page .page-hero h1 { font-size: clamp(38px, 5vw, 52px); }
+.contact-page .page-hero p:not(.eyebrow) { font-size: 21px; line-height: 1.7; }
+@media (max-width: 600px) {
+  .contact-page .contact-panel p:not(.eyebrow),
+  .contact-page #message-form label,
+  .contact-page .page-hero p:not(.eyebrow) { font-size: 18px; }
+  .contact-page #message-form input:not([type="hidden"]):not([name="_honey"]),
+  .contact-page #message-form textarea,
+  .contact-page #message-form button { font-size: 18px; }
+  .contact-page .contact-panel h2 { font-size: 26px; }
+}
+</style>
+
 </head><body class="contact-page">
 <div class="topbar"><strong>JARED MADYERA ELIUD</strong><span>My Life · My Journey</span></div>
 <header class="site-header"><a class="brand" href="index.html">JME<span>.</span></a><nav><a href="index.html">Home</a><a href="profile.html">Profile</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="documents.html">Documents</a><a href="posts.html">Posts</a><a href="friends.html">Friends & Family</a><a href="education.html">Education</a><a href="hometown.html">Hometown</a><a href="contact.html" aria-current="page">Contact</a></nav></header>
