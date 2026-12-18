@@ -53,7 +53,7 @@ if ("serviceWorker" in navigator) {
     list.appendChild(p);
   };
   try {
-    const response = await fetch("./content.json?v=documents-buttons-20261217", { cache: "no-store" });
+    const response = await (async () => {\n      const cached = "caches" in window ? await caches.match("./content.json") : null;\n      return cached || fetch("./content.json", { cache: "default" });\n    })();
     if (!response.ok) throw new Error("Document data unavailable");
     const content = await response.json();
     const docs = Array.isArray(content?.uploads?.documents) ? content.uploads.documents : [];
