@@ -1,5 +1,5 @@
 /* Preload every image used across the website so repeat visits show them immediately. */
-const CACHE_NAME = "jme-site-assets-v22";
+const CACHE_NAME = "jme-site-assets-v21";
 const SITE_IMAGES = [
   "./content.json",
   "./posts.json",
