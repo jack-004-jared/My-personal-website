@@ -1,30 +1,30 @@
 /* Preload every image used across the website so repeat visits show them immediately. */
-const CACHE_NAME = "jme-site-assets-v20";
+const CACHE_NAME = "jme-site-assets-v21";
 const SITE_IMAGES = [
   "./content.json",
   "./posts.json",
   "./posts.js",
-  "./images/home-background.jpg",
-  "./images/home-profile.png",
-  "./images/profile-background.jpg",
-  "./images/profile-photo.png",
-  "./images/about-background.jpg",
-  "./images/about-photo.png",
-  "./images/skills-background.png",
-  "./images/skills.png",
-  "./images/documents-background.png",
-  "./images/documents.png",
-  "./images/friends-garden.jpg",
+  "./images/home-background.webp",
+  "./images/home-profile.webp",
+  "./images/profile-background.webp",
+  "./images/profile-photo.webp",
+  "./images/about-background.webp",
+  "./images/about-photo.webp",
+  "./images/skills-background.webp",
+  "./images/skills.webp",
+  "./images/documents-background.webp",
+  "./images/documents.webp",
+  "./images/friends-garden.webp",
   "./images/family-sunset.webp",
-  "./images/education.png",
-  "./images/garsen-hometown.png",
-  "./images/contact-us.png",
-  "./images/christmas-card-2027.png",
-  "./images/post-camera.jpg",
+  "./images/education.webp",
+  "./images/garsen-hometown.webp",
+  "./images/contact-us.webp",
+  "./images/christmas-card-2027.webp",
+  "./images/post-camera.webp",
   "./images/safari-rally.webp",
   "./images/posts-profile.webp",
   "./images/posts-profile-piano.webp",
-  "./images/posts-city-lights.jpg"
+  "./images/posts-city-lights.webp"
 ];
 
 self.addEventListener("install", event => {

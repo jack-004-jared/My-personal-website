@@ -418,7 +418,7 @@ body:not(.profile-page) footer{margin-top:36px;}
 body.home-page{
   background:
     linear-gradient(rgba(8,16,42,.62),rgba(8,16,42,.62)),
-    url("images/home-background.jpg") center center / cover fixed no-repeat;
+    url("images/home-background.webp") center center / cover fixed no-repeat;
 }
 @media(max-width:700px){
   body.home-page{background-attachment:scroll;}
@@ -432,7 +432,7 @@ html.home-page, body.home-page{
 body.home-page{
   background-image:
     linear-gradient(rgba(8,16,42,.48),rgba(8,16,42,.48)),
-    url("./images/home-background.jpg") !important;
+    url("./images/home-background.webp") !important;
   background-position:center center !important;
   background-size:cover !important;
   background-repeat:no-repeat !important;
@@ -460,7 +460,7 @@ body.home-page::before{
   pointer-events:none;
   background:
     linear-gradient(rgba(8,16,42,.22),rgba(8,16,42,.22)),
-    url("./images/home-background.jpg") center center / cover no-repeat;
+    url("./images/home-background.webp") center center / cover no-repeat;
 }
 body.home-page .hero,
 body.home-page .panel,
@@ -550,7 +550,7 @@ body.profile-page::before{
   pointer-events:none;
   background:
     linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),
-    url("./images/profile-background.jpg") center center / cover no-repeat;
+    url("./images/profile-background.webp") center center / cover no-repeat;
 }
 @media(max-width:700px){
   body.profile-page::before{
@@ -575,7 +575,7 @@ body.about-page::before{
   pointer-events:none;
   background:
     linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.30)),
-    url("./images/about-background.jpg") center center / cover no-repeat;
+    url("./images/about-background.webp") center center / cover no-repeat;
 }
 @media(max-width:700px){
   body.about-page::before{
@@ -600,7 +600,7 @@ body.skills-page::before{
   pointer-events:none;
   background:
     linear-gradient(rgba(8,16,42,.32),rgba(8,16,42,.32)),
-    url("./images/skills-background.png") center center / cover no-repeat;
+    url("./images/skills-background.webp") center center / cover no-repeat;
 }
 @media(max-width:700px){
   body.skills-page::before{
@@ -615,7 +615,7 @@ html.documents-page{
   min-height:100%;
   background:
     linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),
-    url("./images/documents-background.png") center center / cover fixed no-repeat !important;
+    url("./images/documents-background.webp") center center / cover fixed no-repeat !important;
   background-color:#111936 !important;
 }
 body.documents-page{
@@ -669,7 +669,7 @@ body.friends-page::before{
   pointer-events:none;
   background:
     linear-gradient(rgba(8,16,42,.42),rgba(8,16,42,.48)),
-    url("./images/friends-garden.jpg") center center / cover no-repeat;
+    url("./images/friends-garden.webp") center center / cover no-repeat;
 }
 .friends-page .page-hero{
   grid-template-columns:1.2fr .8fr;
@@ -696,25 +696,25 @@ html.friends-page{
   background-attachment:fixed !important;
 }
 html.home-page{
-  background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.36)),url("./images/home-background.jpg") !important;
+  background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.36)),url("./images/home-background.webp") !important;
 }
 html.profile-page{
-  background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/profile-background.jpg") !important;
+  background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/profile-background.webp") !important;
 }
 html.about-page{
-  background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.30)),url("./images/about-background.jpg") !important;
+  background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.30)),url("./images/about-background.webp") !important;
 }
 html.skills-page{
-  background-image:linear-gradient(rgba(8,16,42,.32),rgba(8,16,42,.32)),url("./images/skills-background.png") !important;
+  background-image:linear-gradient(rgba(8,16,42,.32),rgba(8,16,42,.32)),url("./images/skills-background.webp") !important;
 }
 html.documents-page{
-  background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/documents-background.png") !important;
+  background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/documents-background.webp") !important;
 }
 html.posts-page{
-  background-image:linear-gradient(rgba(7,15,39,.48),rgba(7,15,39,.56)),url("./images/home-background.jpg") !important;
+  background-image:linear-gradient(rgba(7,15,39,.48),rgba(7,15,39,.56)),url("./images/home-background.webp") !important;
 }
 html.friends-page{
-  background-image:linear-gradient(rgba(8,16,42,.42),rgba(8,16,42,.48)),url("./images/friends-garden.jpg") !important;
+  background-image:linear-gradient(rgba(8,16,42,.42),rgba(8,16,42,.48)),url("./images/friends-garden.webp") !important;
 }
 body.home-page,
 body.profile-page,
@@ -761,7 +761,7 @@ body.friends-page::before{
 html.posts-page{
   background-image:
     linear-gradient(rgba(7,15,39,.48),rgba(7,15,39,.56)),
-    url("./images/home-background.jpg") !important;
+    url("./images/home-background.webp") !important;
 }
 
 
@@ -780,25 +780,25 @@ body.friends-page{
   background-attachment:fixed !important;
 }
 body.home-page{
-  background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.36)),url("./images/home-background.jpg") !important;
+  background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.36)),url("./images/home-background.webp") !important;
 }
 body.profile-page{
-  background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/profile-background.jpg") !important;
+  background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/profile-background.webp") !important;
 }
 body.about-page{
-  background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.30)),url("./images/about-background.jpg") !important;
+  background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.30)),url("./images/about-background.webp") !important;
 }
 body.skills-page{
-  background-image:linear-gradient(rgba(8,16,42,.32),rgba(8,16,42,.32)),url("./images/skills-background.png") !important;
+  background-image:linear-gradient(rgba(8,16,42,.32),rgba(8,16,42,.32)),url("./images/skills-background.webp") !important;
 }
 body.documents-page{
-  background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/documents-background.png") !important;
+  background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/documents-background.webp") !important;
 }
 body.posts-page{
-  background-image:linear-gradient(rgba(7,15,39,.48),rgba(7,15,39,.56)),url("./images/home-background.jpg") !important;
+  background-image:linear-gradient(rgba(7,15,39,.48),rgba(7,15,39,.56)),url("./images/home-background.webp") !important;
 }
 body.friends-page{
-  background-image:linear-gradient(rgba(8,16,42,.42),rgba(8,16,42,.48)),url("./images/friends-garden.jpg") !important;
+  background-image:linear-gradient(rgba(8,16,42,.42),rgba(8,16,42,.48)),url("./images/friends-garden.webp") !important;
 }
 @media(max-width:768px){
   body.home-page,body.profile-page,body.about-page,body.skills-page,
@@ -826,16 +826,16 @@ body.contact-page{
   background-repeat:no-repeat !important;
   background-attachment:fixed !important;
 }
-body.home-page{background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.36)),url("./images/home-background.jpg") !important;}
-body.profile-page{background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/profile-background.jpg") !important;}
-body.about-page{background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.30)),url("./images/about-background.jpg") !important;}
-body.skills-page{background-image:linear-gradient(rgba(8,16,42,.32),rgba(8,16,42,.32)),url("./images/skills-background.png") !important;}
-body.documents-page{background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/documents-background.png") !important;}
-body.posts-page{background-image:linear-gradient(rgba(7,15,39,.48),rgba(7,15,39,.56)),url("./images/home-background.jpg") !important;}
-body.friends-page{background-image:linear-gradient(rgba(8,16,42,.42),rgba(8,16,42,.48)),url("./images/friends-garden.jpg") !important;}
-body.education-page{background-image:linear-gradient(rgba(8,16,42,.38),rgba(8,16,42,.44)),url("./images/education.png") !important;}
-body.hometown-page{background-image:linear-gradient(rgba(8,16,42,.34),rgba(8,16,42,.40)),url("./images/garsen-hometown.png") !important;}
-body.contact-page{background-image:linear-gradient(rgba(8,16,42,.38),rgba(8,16,42,.44)),url("./images/contact-us.png") !important;}
+body.home-page{background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.36)),url("./images/home-background.webp") !important;}
+body.profile-page{background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/profile-background.webp") !important;}
+body.about-page{background-image:linear-gradient(rgba(8,16,42,.30),rgba(8,16,42,.30)),url("./images/about-background.webp") !important;}
+body.skills-page{background-image:linear-gradient(rgba(8,16,42,.32),rgba(8,16,42,.32)),url("./images/skills-background.webp") !important;}
+body.documents-page{background-image:linear-gradient(rgba(8,16,42,.28),rgba(8,16,42,.28)),url("./images/documents-background.webp") !important;}
+body.posts-page{background-image:linear-gradient(rgba(7,15,39,.48),rgba(7,15,39,.56)),url("./images/home-background.webp") !important;}
+body.friends-page{background-image:linear-gradient(rgba(8,16,42,.42),rgba(8,16,42,.48)),url("./images/friends-garden.webp") !important;}
+body.education-page{background-image:linear-gradient(rgba(8,16,42,.38),rgba(8,16,42,.44)),url("./images/education.webp") !important;}
+body.hometown-page{background-image:linear-gradient(rgba(8,16,42,.34),rgba(8,16,42,.40)),url("./images/garsen-hometown.webp") !important;}
+body.contact-page{background-image:linear-gradient(rgba(8,16,42,.38),rgba(8,16,42,.44)),url("./images/contact-us.webp") !important;}
 
 body.home-page::before,
 body.profile-page::before,
@@ -1383,7 +1383,7 @@ html.profile-page body footer a {
 html.posts-page{
   min-height:100%;
   background-color:#07152f !important;
-  background-image:linear-gradient(rgba(5,13,34,.48),rgba(5,13,34,.58)),url("./images/posts-city-lights.jpg") !important;
+  background-image:linear-gradient(rgba(5,13,34,.48),rgba(5,13,34,.58)),url("./images/posts-city-lights.webp") !important;
   background-position:center center !important;
   background-size:cover !important;
   background-repeat:no-repeat !important;
@@ -1398,7 +1398,7 @@ html.posts-page {
   min-height: 100vh !important;
   min-height: 100svh !important;
   background-color: #07152f !important;
-  background-image: linear-gradient(rgba(5,13,34,.48),rgba(5,13,34,.58)), url("./images/posts-city-lights.jpg") !important;
+  background-image: linear-gradient(rgba(5,13,34,.48),rgba(5,13,34,.58)), url("./images/posts-city-lights.webp") !important;
   background-position: center center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;

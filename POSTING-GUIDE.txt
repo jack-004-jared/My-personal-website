@@ -28,7 +28,7 @@ IMPORTANT JSON RULES
 - Keep quotation marks around the title, date and text.
 - If your post text needs quotation marks, use a backslash before them, or avoid quotation marks.
 - To add an image, upload it into the images folder and add:
-  "image": "images/my-photo.jpg"
+  "image": "images/my-photo.webp"
   before the closing } of that post. Put a comma after the text line first.
 
 HOW VISITORS SEND YOU A MESSAGE

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 960" role="img" aria-label="People taking photographs in a lush green garden">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bce8bd"/><stop offset="1" stop-color="#e7f4c9"/></linearGradient>
+ <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#75bd45"/><stop offset="1" stop-color="#276d32"/></linearGradient>
+ <linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#5bbd42"/><stop offset="1" stop-color="#14552e"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect width="640" height="960" fill="url(#sky)"/>
+<circle cx="500" cy="120" r="70" fill="#fff5b8" opacity=".65"/>
+<g fill="#2d7c38" opacity=".9"><circle cx="40" cy="120" r="100"/><circle cx="145" cy="75" r="115"/><circle cx="300" cy="95" r="110"/><circle cx="470" cy="80" r="130"/><circle cx="620" cy="150" r="110"/></g>
+<g fill="#63ad45" opacity=".8"><circle cx="80" cy="235" r="100"/><circle cx="260" cy="205" r="115"/><circle cx="490" cy="225" r="130"/><circle cx="620" cy="300" r="95"/></g>
+<path d="M0 380 Q160 310 320 390 T640 365 V960 H0Z" fill="#4b963c"/>
+<path d="M0 570 Q160 495 320 560 T640 535 V960 H0Z" fill="url(#grass)"/>
+<path d="M0 700 Q180 635 340 690 T640 660 V960 H0Z" fill="#28733a"/>
+<g fill="#b4d85a"><ellipse cx="80" cy="475" rx="80" ry="30"/><ellipse cx="560" cy="470" rx="100" ry="35"/><ellipse cx="320" cy="500" rx="115" ry="26"/></g>
+<g fill="url(#leaf)"><ellipse cx="35" cy="620" rx="95" ry="52"/><ellipse cx="135" cy="665" rx="110" ry="46"/><ellipse cx="530" cy="625" rx="120" ry="56"/><ellipse cx="620" cy="700" rx="90" ry="48"/></g>
+<!-- photographer at left -->
+<g transform="translate(65 430)">
+ <ellipse cx="95" cy="90" rx="49" ry="58" fill="#75452e"/>
+ <path d="M48 75 Q55 15 115 25 Q151 43 142 83 Q110 55 48 75" fill="#171b1a"/>
+ <path d="M35 150 Q95 115 155 155 L185 420 H5Z" fill="#f2f4ec"/>
+ <path d="M65 170 L115 170 L145 410 L75 410Z" fill="#dce4dc"/>
+ <path d="M130 175 L195 125 L218 150 L155 220" fill="#75452e"/>
+ <rect x="176" y="112" width="80" height="58" rx="10" fill="#202b2d"/>
+ <rect x="193" y="98" width="34" height="18" rx="4" fill="#344448"/>
+ <circle cx="216" cy="141" r="22" fill="#82979b"/><circle cx="216" cy="141" r="13" fill="#172b32"/>
+ <path d="M20 410 L5 505 M145 410 L170 505" stroke="#3c342c" stroke-width="24" stroke-linecap="round"/>
+</g>
+<!-- two friends posing and a phone photographer -->
+<g transform="translate(330 390)">
+ <circle cx="100" cy="92" r="42" fill="#75452e"/><path d="M60 85 Q64 38 108 45 Q140 55 143 86 Q105 69 60 85" fill="#171716"/>
+ <path d="M45 145 Q100 115 150 145 L170 370 H25Z" fill="#173f73"/>
+ <path d="M62 155 L80 205 L135 205 L145 155" fill="#f5f3e9"/>
+ <path d="M55 360 L50 500 M140 360 L155 500" stroke="#252b32" stroke-width="27" stroke-linecap="round"/>
+ <path d="M52 170 L10 125 M145 170 L190 130" stroke="#75452e" stroke-width="18" stroke-linecap="round"/>
+ <circle cx="245" cy="100" r="40" fill="#8c583c"/><path d="M207 92 Q215 42 255 55 Q282 63 285 94 Q244 76 207 92" fill="#202020"/>
+ <path d="M200 150 Q245 125 290 153 L305 370 H190Z" fill="#f2f0e8"/>
+ <path d="M220 365 L215 500 M280 365 L290 500" stroke="#273d68" stroke-width="27" stroke-linecap="round"/>
+ <path d="M204 175 L170 130" stroke="#8c583c" stroke-width="16" stroke-linecap="round"/>
+ <rect x="151" y="105" width="25" height="43" rx="5" fill="#17262d"/><circle cx="164" cy="112" r="4" fill="#a8d7f0"/>
+</g>
+<g fill="#f4f7e8" opacity=".9"><circle cx="55" cy="335" r="7"/><circle cx="580" cy="360" r="8"/><circle cx="280" cy="310" r="5"/></g>
+<g fill="#1b5b30"><path d="M0 850 Q40 800 80 850 Q120 790 165 850 Q205 790 245 850 V960 H0Z"/><path d="M400 875 Q445 810 490 875 Q530 805 575 875 Q610 830 640 870 V960 H400Z"/></g>
+<rect x="12" y="12" width="616" height="936" rx="28" fill="none" stroke="#fff" stroke-width="8" opacity=".75"/>
+</svg>

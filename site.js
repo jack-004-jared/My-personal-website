@@ -4,22 +4,22 @@
    Visitors can view this content but cannot edit the website through the page.
 */
 const PUBLIC_POSTS = [
-  // Example: { title: "My first update", date: "8 December 2026", text: "Welcome to my website!", image: "images/post1.jpg" }
+  // Example: { title: "My first update", date: "8 December 2026", text: "Welcome to my website!", image: "images/post1.webp" }
 ];
 const PUBLIC_DOCUMENTS = [
   // Example: { title: "My CV", category: "Resume", url: "documents/my-cv.pdf" }
 ];
 const FRIENDS_PHOTOS = [
-  // Example: { src: "images/friends1.jpg", caption: "Good memories with friends" }
+  // Example: { src: "images/friends1.webp", caption: "Good memories with friends" }
 ];
 const FAMILY_PHOTOS = [
-  // Example: { src: "images/family1.jpg", caption: "Family memories" }
+  // Example: { src: "images/family1.webp", caption: "Family memories" }
 ];
 const COMMUNITY_PHOTOS = [
-  // Example: { src: "images/community1.jpg", caption: "Community event" }
+  // Example: { src: "images/community1.webp", caption: "Community event" }
 ];
 const HOMETOWN_PHOTOS = [
-  // Example: { src: "images/garsen1.jpg", caption: "Garsen Town" }
+  // Example: { src: "images/garsen1.webp", caption: "Garsen Town" }
 ];
 
 document.getElementById("year").textContent = new Date().getFullYear();

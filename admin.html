@@ -159,7 +159,7 @@ input:focus,textarea:focus{border-color:var(--cyan)}
   <h2>Profile Manager</h2>
   <label>Full name</label><input id="profile_name" placeholder="Jared Madyera Eliud">
   <label>About / Biography</label><textarea id="about"></textarea>
-  <label>Profile photo path or URL</label><input id="profile_photo" placeholder="images/profile.jpg">
+  <label>Profile photo path or URL</label><input id="profile_photo" placeholder="images/profile.webp">
   <label>Email address</label><input id="email" type="email">
   <div class="actions"><button class="primary" onclick="saveProfile()">Save profile draft</button></div>
  </div>
@@ -170,7 +170,7 @@ input:focus,textarea:focus{border-color:var(--cyan)}
   <h2>Appearance Manager</h2>
   <label>Background colour</label><input id="bgColor" type="color" value="#0b1020">
   <label>Accent colour</label><input id="accentColor" type="color" value="#8b5cf6">
-  <label>Background image URL or path</label><input id="bgImage" placeholder="images/background.jpg">
+  <label>Background image URL or path</label><input id="bgImage" placeholder="images/background.webp">
   <div class="actions">
    <button class="primary" onclick="saveAppearance()">Save appearance settings</button>
    <button class="secondary" onclick="resetAppearance()">Reset preview</button>
@@ -188,7 +188,7 @@ input:focus,textarea:focus{border-color:var(--cyan)}
   <input type="file" id="postPhoto" accept="image/*">
   <div id="postPhotoPreview"></div>
   <label>Or enter an existing image path / URL</label>
-  <input id="postImage" placeholder="images/post.jpg">
+  <input id="postImage" placeholder="images/post.webp">
   <p class="status">A selected photo is resized and stored inside posts.json. After adding the post, download posts.json and commit it to GitHub. This does not upload the photo file separately.</p>
   <div class="actions"><button class="primary" onclick="addPost()">Add post</button></div>
  </div>
